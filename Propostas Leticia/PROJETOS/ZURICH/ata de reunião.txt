@@ -1,0 +1,47 @@
+ATA DE REUNIÃO: Estratégia de Automação e Performance (Zurich & Foursys)
+
+Data: 27 de Março de 2026 | Horário: 09:30h Local: Microsoft Teams
+
+Participantes (Zurich): Adrian Kalczuk, Marcos Schiavinatto, Henrique Santos, Natalia Marques e Raphaela Marques.
+Participantes (Foursys): Rodrigo Pedrosa, Fabiana Custodio, João Voss, Leticia Oliveira, Julio Figueiredo, Marcos Marcelino e Gustavo de Queiroz.
+1. Objetivo da Reunião
+Definir a estratégia da Foursys para a implantação do ambiente Selenium Grid na Zurich, integração com a esteira de CI/CD no Azure DevOps e estruturação de testes de performance para os sistemas prioritários.
+
+2. Contexto Tecnológico e Diagnóstico
+Sistemas do Piloto (POC): * Motor TIA: Front-end em Angular e .NET.
+
+Sinistros: Sistema legado em ASP.NET.
+
+Ambiente: Transição de modelos IaaS (máquinas virtuais) para SaaS na Azure.
+
+Stack Atual: Desenvolvimento em .NET (4.7, 4.8 e Core 10). Utilização de xUnit e nUnit para testes unitários.
+
+Governança: O Selenium é a ferramenta homologada globalmente pela Zurich, o que acelera o processo de compliance interno.
+
+3. Pautas Discutidas
+Aceleradores Foursys: Apresentamos o nosso Studio de QA e o plugin que utiliza IA para captura de elementos e geração automática de código Selenium (.NET), facilitando a criação de Page Objects e Page Actions.
+
+Testes de Performance: Identificamos a necessidade de testes de carga e stress (usando k6 ou Bomber), especialmente críticos para validar a performance na migração para SaaS.
+
+Integração CI/CD: Discussão sobre a inclusão do SonarQube nas esteiras para análise de qualidade de código.
+
+4. Definição das Propostas (Níveis de Prioridade)
+Ficou acordado que a Foursys enviará propostas modulares para facilitar a aprovação interna na Zurich:
+
+Prioridade 1 (ASAP): Montagem, configuração e sustentação do ambiente Selenium Grid integrado ao Azure DevOps.
+
+Prioridade 2: Estratégia e execução de Testes de Performance e Carga (foco em k6).
+
+Prioridade 3: Implementação dos Aceleradores Foursys (IA) para ganho de produtividade.
+
+Prioridade 4: Modelo de Sustentação e manutenção contínua da automação.
+
+5. Encaminhamentos e Próximos Passos
+Foursys: Elaborar cronograma técnico e proposta comercial baseada nas prioridades.
+
+Foursys: Incluir na proposta a visão de Dashboards para acompanhamento dos resultados de teste.
+
+Zurich: Adrian Kalczuk disponível para suporte técnico e dúvidas de infraestrutura.
+
+Próxima Reunião: Quarta-feira (01/04), às 15h30, para apresentação da solução refinada pela Foursys.
+

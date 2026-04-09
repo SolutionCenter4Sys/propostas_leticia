@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pipe QA da Semana — Foursys</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #F0F4FA;
+      color: #1E293B;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #222239 0%, #2E2E55 100%);
+      padding: 28px 40px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 4px solid #FF5315;
+    }
+    .header-left h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: 0.3px;
+    }
+    .header-left p {
+      font-size: 13px;
+      color: #94A3B8;
+      margin-top: 4px;
+    }
+    .header-right {
+      font-size: 11px;
+      color: #64748B;
+      text-align: right;
+    }
+    .header-right span {
+      display: block;
+      color: #FF5315;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ── SUMMARY PILLS ── */
+    .summary {
+      display: flex;
+      gap: 14px;
+      padding: 18px 40px;
+      background: #ffffff;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .pill-op   { background: #ECFDF5; color: #065F46; }
+    .pill-op .pill-dot { background: #10B981; }
+    .pill-poc  { background: #EFF6FF; color: #1D4ED8; }
+    .pill-poc .pill-dot { background: #3B82F6; }
+    .pill-pros { background: #FFF7ED; color: #9A3412; }
+    .pill-pros .pill-dot { background: #F97316; }
+    .pill-total{ background: #F8FAFC; color: #334155; border: 1px solid #E2E8F0; }
+    .pill-total .pill-dot { background: #64748B; }
+
+    /* ── MAIN CONTENT ── */
+    .container { padding: 28px 40px; }
+
+    /* ── SECTION ── */
+    .section { margin-bottom: 32px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-badge {
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .badge-op   { background: #D1FAE5; color: #065F46; }
+    .badge-poc  { background: #DBEAFE; color: #1D4ED8; }
+    .badge-pros { background: #FFEDD5; color: #9A3412; }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1E293B;
+    }
+    .section-dir {
+      font-size: 12px;
+      color: #64748B;
+      margin-top: 2px;
+      font-style: italic;
+    }
+
+    /* ── TABLE ── */
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+    thead tr {
+      background: #F8FAFC;
+    }
+    thead th {
+      padding: 11px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #64748B;
+      border-bottom: 2px solid #E2E8F0;
+      text-align: left;
+    }
+    tbody tr {
+      border-bottom: 1px solid #F1F5F9;
+      transition: background 0.15s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #F8FAFC; }
+    tbody td {
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #334155;
+      vertical-align: middle;
+    }
+
+    /* ── CLIENT BADGE ── */
+    .client-name {
+      font-weight: 700;
+      color: #1E293B;
+      font-size: 13.5px;
+    }
+    .client-tag {
+      display: inline-block;
+      font-size: 10px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .tag-new { background: #FEF9C3; color: #713F12; }
+
+    /* ── STATUS BADGE ── */
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .s-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .status-active    { background: #D1FAE5; color: #065F46; }
+    .status-active .s-dot { background: #10B981; }
+    .status-poc       { background: #DBEAFE; color: #1E40AF; }
+    .status-poc .s-dot { background: #3B82F6; }
+    .status-accel     { background: #FEF3C7; color: #92400E; }
+    .status-accel .s-dot { background: #F59E0B; }
+    .status-prospect  { background: #F3E8FF; color: #6B21A8; }
+    .status-prospect .s-dot { background: #A855F7; }
+    .status-intl      { background: #FFE4E6; color: #9F1239; }
+    .status-intl .s-dot { background: #F43F5E; }
+
+    /* ── TAGS ── */
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      background: #F1F5F9;
+      color: #475569;
+    }
+    .tag-orange { background: #FFF7ED; color: #C2410C; }
+    .tag-blue   { background: #EFF6FF; color: #1D4ED8; }
+    .tag-intl   { background: #FCE7F3; color: #9D174D; }
+
+    /* ── FOOTER NOTE ── */
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: #94A3B8;
+      padding: 20px 0 10px;
+      font-style: italic;
+    }
+    .footer-note strong { color: #FF5315; font-style: normal; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <h1>📊 Pipeline de Iniciativas QA — Foursys</h1>
+    <p>Acompanhamento semanal · Unidade de Quality Assurance</p>
+  </div>
+  <div class="header-right">
+    <span>Semana atual</span>
+    Atualizado: Março / 2026
+  </div>
+</div>
+
+<!-- SUMMARY PILLS -->
+<div class="summary">
+  <div class="pill pill-op"><div class="pill-dot"></div> 4 Operações Ativas</div>
+  <div class="pill pill-poc"><div class="pill-dot"></div> 5 POCs (Prospect)</div>
+  <div class="pill pill-pros"><div class="pill-dot"></div> 9 Prospects</div>
+  <div class="pill pill-total"><div class="pill-dot"></div> 18 Iniciativas Total</div>
+</div>
+
+<div class="container">
+
+  <!-- ═══ SEÇÃO 1: OPERAÇÕES ═══ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge badge-op">Operações</span>
+      <div>
+        <div class="section-title">3.1 · Execução em Andamento</div>
+        <div class="section-dir">↗ Direcionamento: Manter estabilidade operacional enquanto prepara o terreno para upsell com IA.</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Unidade / Sigla</th>
+          <th>Status</th>
+          <th>Tipo</th>
+          <th>Observação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="client-name">Santander</span></td>
+          <td>SHI</td>
+          <td><span class="status status-active"><span class="s-dot"></span>Ativo</span></td>
+          <td><div class="tags"><span class="tag">Operação</span></div></td>
+          <td>Execução estável · Oportunidade de upsell com IA</td>
+        </tr>
+        <tr>
+          <td><span class="client-name">CVP</span></td>
+          <td>—</td>
+          <td><span class="status status-active"><span class="s-dot"></span>Ativo</span></td>
+          <td><div class="tags"><span class="tag">Operação</span></div></td>
+          <td>Execução em andamento</td>
+        </tr>
+        <tr>
+          <td><span class="client-name">VWFS</span></td>
+          <td>—</td>
+          <td><span class="status status-active"><span class="s-dot"></span>Ativo</span></td>
+          <td><div class="tags"><span class="tag">Operação</span></div></td>
+          <td>Execução em andamento</td>
+        </tr>
+        <tr>
+          <td><span class="client-name">EBV</span></td>
+          <td>—</td>
+          <td><span class="status status-active"><span class="s-dot"></span>Ativo</span></td>
+          <td><div class="tags"><span class="tag">Suporte</span></div></td>
+          <td>Modalidade de suporte</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══ SEÇÃO 2: POCs ═══ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge badge-poc">POCs</span>
+      <div>
+        <div class="section-title">3.2 · Provas de Conceito — Fase de Prospecção</div>
+        <div class="section-dir">↗ Direcionamento: Converter POCs em contratos recorrentes, evitando armadilha de "inovação sem monetização". POCs ainda não iniciadas.</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Frente / Escopo</th>
+          <th>Status</th>
+          <th>Resp. Foursys</th>
+          <th>Cliente (Contato)</th>
+          <th>Observação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="client-name">Bradesco</span></td>
+          <td>App Mobile</td>
+          <td><span class="status status-prospect"><span class="s-dot"></span>Prospect</span></td>
+          <td>Caio</td>
+          <td><span style="color:#94A3B8;font-style:italic;">Pendente informação</span></td>
+          <td>BrowserStack (emulador mobile)</td>
+        </tr>
+        <tr>
+          <td><span class="client-name">Bradesco</span></td>
+          <td>Mainframe — CNPJ Alpha</td>
+          <td><span class="status status-prospect"><span class="s-dot"></span>Prospect</span></td>
+          <td>Rogério Pinto · Marcelo Guerra</td>
+          <td><span style="color:#94A3B8;font-style:italic;">Pendente informação</span></td>
+          <td>Mainframe · validação de CNPJ</td>
+        </tr>
+        <tr>
+          <td><span class="client-name">Santander</span></td>
+          <td>Expansão de áreas</td>
+          <td><span class="status status-prospect"><span class="s-dot"></span>Prospect</span></td>
+          <td>Valdir Aparecido</td>
+          <td>Adriana Kira</td>
+          <td>Expansão prevista para +2 áreas</td>
+        </tr>
+        <tr>
+          <td><span class="client-name">Odontoprev</span></td>
+          <td>Light (1 recurso)</td>
+          <td><span class="status status-prospect"><span class="s-dot"></span>Prospect</span></td>
+          <td>Gernando Costa</td>
+          <td><span style="color:#94A3B8;font-style:italic;">Pendente informação</span></td>
+          <td>Modalidade light · 1 recurso previsto</td>
+        </tr>
+        <tr>
+          <td><span class="client-name">Sompo</span></td>
+          <td>Piloto</td>
+          <td><span class="status status-prospect"><span class="s-dot"></span>Prospect</span></td>
+          <td>Valdir Aparecido</td>
+          <td>Juliano</td>
+          <td>Foco em aceleração para fechamento de piloto</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══ SEÇÃO 3: PROSPECTS ═══ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge badge-pros">Prospects</span>
+      <div>
+        <div class="section-title">3.3 · Geração de Demanda</div>
+        <div class="section-dir">↗ Direcionamento: Posicionar oferta de QA com IA como produto escalável.</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Mercado</th>
+          <th>Status</th>
+          <th>Resp. Foursys</th>
+          <th>Cliente (Contato)</th>
+          <th>Observação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="client-name">Itaú</span> <span class="client-tag tag-new">Novo</span></td>
+          <td>Brasil · Financeiro</td>
+          <td><span class="status status-prospect"><span class="s-dot"></span>Prospect</span></td>
+          <td>Noufer Ananias</td>
+          <td>Claudio Rocha</td>
+          <td>Apresentação da oferta e demonstração dos aceleradores de QA realizada</td>
+        </tr>
+        <tr>
+          <td><span class="client-name">BTG</span></td>
+          <td>Brasil · Financeiro</td>
+          <td><span class="status status-prospect"><span class="s-dot"></span>Prospect</span></td>
+          <td>Daniel Ponciano</td>
+          <td><span style="color:#94A3B8;font-style:italic;">Pendente informação</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="client-name">Zurich</span></td>
+          <td>Brasil · Seguros</td>
+          <td><span class="status status-accel"><span class="s-dot"></span>Pendente Proposta</span></td>
+          <td>Marcos Marcelino</td>
+          <td>Adrian Kalczuk</td>
+          <td>Pendente enviar proposta ballpark</td>
+        </tr>
+        <tr>
+          <td><span class="client-name">Grupo Pereira</span></td>
+          <td>Brasil · Varejo</td>
+          <td><span class="status status-prospect"><span class="s-dot"></span>Prospect</span></td>
+          <td>Pierre Satiro</td>
+          <td><span style="color:#94A3B8;font-style:italic;">Pendente informação</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="client-name">Orizon</span></td>
+          <td>Brasil · Saúde</td>
+          <td><span class="status status-prospect"><span class="s-dot"></span>Prospect</span></td>
+          <td>Wilson Menezes</td>
+          <td><span style="color:#94A3B8;font-style:italic;">Pendente informação</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="client-name">Youse</span></td>
+          <td>Brasil · Seguros</td>
+          <td><span class="status status-prospect"><span class="s-dot"></span>Prospect</span></td>
+          <td>—</td>
+          <td><span style="color:#94A3B8;font-style:italic;">Pendente informação</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="client-name">Prospecção Europa</span></td>
+          <td>Internacional 🌍</td>
+          <td><span class="status status-intl"><span class="s-dot"></span>Internacional</span></td>
+          <td>Maurício Barbieri <span class="tag tag-blue">Un10</span></td>
+          <td>—</td>
+          <td>Campanha prevista para próxima semana <span class="tag tag-orange">Inglês</span></td>
+        </tr>
+        <tr>
+          <td><span class="client-name">Ericsson · Safrapay</span></td>
+          <td>Internacional 🇺🇸</td>
+          <td><span class="status status-intl"><span class="s-dot"></span>Internacional</span></td>
+          <td>Fernando Goulard <span class="tag tag-blue">Un6</span></td>
+          <td>—</td>
+          <td>Contas estratégicas EUA <span class="tag tag-orange">Inglês</span></td>
+        </tr>
+        <tr>
+          <td><span class="client-name">Safra · SNBNY</span></td>
+          <td>Internacional 🇺🇸</td>
+          <td><span class="status status-accel"><span class="s-dot"></span>Pendente Agendamento</span></td>
+          <td>Marcelo Rodrigues</td>
+          <td><span style="color:#94A3B8;font-style:italic;">Informação não disponível</span></td>
+          <td>Pendente agendamento da apresentação da oferta em português <span class="tag tag-orange">Inglês</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<div class="footer-note">
+  Foursys · Quality Assurance · Pipeline QA — Semana atual &nbsp;|&nbsp;
+  <strong>powered by solution center</strong>
+</div>
+
+</body>
+</html>

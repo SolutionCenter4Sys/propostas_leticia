@@ -1,0 +1,41 @@
+ASSUNTO: [VALIDAÇÃO NECESSÁRIA] Proposta Comercial — Ratecard CNP Seguros Holding Brasil | Aditivo CTR 277_2023
+
+PARA: [Nome do responsável comercial / pricing]
+CC: [Quem mais precisar acompanhar]
+
+---
+
+Olá, [Nome],
+
+Estou finalizando a proposta comercial referente ao aditivo de prazo do contrato CTR 277_2023 — Fábrica de Software com a CNP Seguros Holding Brasil, com vigência prevista de 01/07/2026 a 30/06/2028.
+
+Antes de prosseguir com o envio, preciso da sua validação em três pontos específicos:
+
+1. ARQUITETO CLOUD JÚNIOR — R,07 (Off Site)
+Este valor está consideravelmente abaixo dos demais perfis de Arquiteto Júnior da proposta, que variam entre R e R. Gostaria de confirmar se o valor está correto ou se deve ser revisado antes do envio.
+
+2. CLUSTER GUIDEWIRE — VALIDAÇÃO DOS PREÇOS
+Por se tratar de uma especialidade sem histórico interno de precificação na Foursys, os valores foram calculados com base no multiplicador padrão aplicado a perfis de referência similares. Solicito confirmação se os valores abaixo estão alinhados com o posicionamento comercial esperado para essa especialidade:
+
+   - Desenvolvedor Guidewire:            R,68 (Júnior)  a  R,61 (Especialista)
+   - Arquiteto Guidewire:                R,68 (Júnior)  a  R,49 (Especialista)
+   - Analista Funcional Guidewire:        R,33 (Júnior)  a  R,42 (Especialista)
+   - Consultor de Configuração Guidewire: R,80 (Júnior) a  R,49 (Especialista)
+
+3. PERCENTUAL DE REAJUSTE IPCA — 5%
+Aplicamos 5% como referência para o período agosto/2025 a julho/2026. Confirmar se este percentual está de acordo com a diretriz comercial vigente.
+
+Aguardo seu retorno até [DATA LIMITE] para que possamos finalizar e submeter a proposta dentro do prazo do evento de sourcing do cliente.
+
+Segue em anexo a planilha P20260316_CNP-Seguros_Ratecard_PComercial_V2.01.xlsx para consulta.
+
+Obrigada,
+
+Letícia Gonçalves
+Solution Center | Foursys
+leticia.goncalves@foursys.com.br
+
+---
+PREENCHER ANTES DE ENVIAR:
+[ ] [Nome] — nome do responsável comercial
+[ ] [DATA LIMITE] — prazo para retorno

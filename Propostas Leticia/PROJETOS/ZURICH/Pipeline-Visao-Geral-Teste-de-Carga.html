@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=1440"/>
+<title>Visão Geral da Pipeline com Teste de Carga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  /* ============================================================
+     Marcelo Designer © 2026 — Dark Glassmorphism
+     Foursys Brand Tokens | Nunito | 1440 × 900px
+     Infographic: Pipeline com Teste de Carga
+  ============================================================ */
+  :root {
+    --marinho:   #222239;
+    --marinho-2: #14142a;
+    --marinho-3: #2a2a4a;
+    --laranja:   #FF5315;
+    --menta:     #89BAB1;
+    --baunilha:  #FFE2A9;
+    --verde:     #48bb78;
+    --vermelho:  #fc5e5e;
+    --glass:     rgba(255,255,255,0.07);
+    --glass2:    rgba(255,255,255,0.11);
+    --border:    rgba(255,255,255,0.13);
+    --border2:   rgba(255,255,255,0.20);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family:'Nunito',Helvetica,Arial,sans-serif;
+    background:#0a0a18;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    min-height:100vh;
+    padding:20px;
+  }
+
+  /* ── CANVAS ─────────────────────────────────────────────── */
+  .canvas {
+    width:1440px;
+    min-height:900px;
+    background:linear-gradient(140deg,#0e0e24 0%,#1a1a38 40%,#141428 100%);
+    border-radius:16px;
+    position:relative;
+    overflow:hidden;
+    display:grid;
+    grid-template-rows:auto 1fr auto;
+    grid-template-columns:260px 1fr 340px;
+    grid-template-areas:
+      "header  header  header"
+      "pipe    mid     right"
+      "footer  footer  footer";
+  }
+
+  /* decorative blobs */
+  .blob {
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ── HEADER ─────────────────────────────────────────────── */
+  .header {
+    grid-area:header;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 36px 16px;
+    border-bottom:1px solid var(--border);
+    position:relative;
+    z-index:10;
+  }
+  .header-left { display:flex; align-items:center; gap:16px; }
+  .logo { font-size:18px; font-weight:900; color:#fff; letter-spacing:-0.5px; }
+  .logo span { color:var(--laranja); }
+  .vline { width:1px; height:32px; background:var(--border2); }
+  .title-block {}
+  .title-label {
+    font-size:9px; font-weight:700; letter-spacing:2.5px;
+    text-transform:uppercase; color:var(--menta); margin-bottom:3px;
+  }
+  .title-main {
+    font-size:20px; font-weight:900; color:#fff; line-height:1.1;
+  }
+  .title-main em { color:var(--laranja); font-style:normal; }
+  .header-right { display:flex; align-items:center; gap:10px; }
+  .badge {
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(137,186,177,0.15);
+    border:1px solid rgba(137,186,177,0.35);
+    color:var(--menta); font-size:9px; font-weight:700;
+    letter-spacing:1px; text-transform:uppercase;
+    padding:5px 12px; border-radius:20px;
+  }
+  .badge-orange {
+    background:rgba(255,83,21,0.15); border-color:rgba(255,83,21,0.40);
+    color:var(--laranja);
+  }
+
+  /* ── PIPELINE COLUMN ────────────────────────────────────── */
+  .pipe {
+    grid-area:pipe;
+    padding:20px 0 20px 28px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    position:relative;
+    z-index:10;
+    border-right:1px solid var(--border);
+  }
+  .pipe-title {
+    font-size:8.5px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; color:rgba(255,255,255,0.40);
+    margin-bottom:16px; padding-left:4px;
+  }
+  .pipe-flow {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:0;
+    width:100%;
+  }
+  .pipe-step {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    position:relative;
+    width:100%;
+  }
+  .pipe-step-inner {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:6px 10px;
+    width:220px;
+    transition:all 0.2s;
+  }
+  .pipe-step.highlight .pipe-step-inner {
+    background:rgba(255,83,21,0.14);
+    border-color:rgba(255,83,21,0.45);
+    box-shadow:0 0 20px rgba(255,83,21,0.15);
+  }
+  .pipe-step.muted .pipe-step-inner {
+    opacity:0.55;
+  }
+  .step-icon {
+    width:24px; height:24px;
+    border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; flex-shrink:0;
+    background:rgba(255,255,255,0.08);
+  }
+  .pipe-step.highlight .step-icon {
+    background:rgba(255,83,21,0.20);
+  }
+  .step-label {
+    font-size:10px; font-weight:700; color:rgba(255,255,255,0.88);
+    line-height:1.2;
+  }
+  .pipe-step.highlight .step-label { color:#fff; }
+  .step-sub {
+    font-size:8px; color:rgba(255,255,255,0.45); margin-top:1px;
+  }
+
+  /* connector line between steps */
+  .connector {
+    width:1px; height:10px;
+    background:linear-gradient(180deg,var(--menta),rgba(137,186,177,0.3));
+    margin-left:16px; /* aligns with center of icon */
+    flex-shrink:0;
+  }
+  .connector.thick {
+    height:8px;
+    background:linear-gradient(180deg,var(--laranja),rgba(255,83,21,0.4));
+    margin-left:16px;
+  }
+
+  /* ── MIDDLE COLUMN ──────────────────────────────────────── */
+  .mid {
+    grid-area:mid;
+    padding:20px 20px 20px 24px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    position:relative;
+    z-index:10;
+  }
+
+  /* context block */
+  .context-block {
+    background:var(--glass);
+    border:1px solid var(--border2);
+    border-radius:12px;
+    padding:14px 16px;
+  }
+  .block-label {
+    font-size:8.5px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; color:var(--menta); margin-bottom:10px;
+  }
+  .validates-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:6px;
+  }
+  .val-item {
+    background:rgba(137,186,177,0.08);
+    border:1px solid rgba(137,186,177,0.22);
+    border-radius:8px;
+    padding:8px 6px;
+    text-align:center;
+  }
+  .val-icon { font-size:16px; display:block; margin-bottom:4px; }
+  .val-label { font-size:8px; font-weight:700; color:rgba(255,255,255,0.80); line-height:1.2; }
+
+  /* decision split */
+  .decision-block {
+    background:var(--glass);
+    border:1px solid var(--border2);
+    border-radius:12px;
+    padding:14px 16px;
+    flex:1;
+  }
+  .decision-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:10px;
+  }
+  .decision-card {
+    border-radius:10px;
+    padding:12px 14px;
+  }
+  .decision-card.approved {
+    background:rgba(72,187,120,0.10);
+    border:1px solid rgba(72,187,120,0.35);
+  }
+  .decision-card.rejected {
+    background:rgba(252,94,94,0.10);
+    border:1px solid rgba(252,94,94,0.35);
+  }
+  .decision-title {
+    font-size:12px; font-weight:900; margin-bottom:8px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .decision-card.approved .decision-title { color:var(--verde); }
+  .decision-card.rejected .decision-title { color:var(--vermelho); }
+  .decision-item {
+    font-size:9px; color:rgba(255,255,255,0.75);
+    padding-left:12px; position:relative;
+    margin-bottom:4px; line-height:1.4;
+  }
+  .decision-item::before {
+    content:'▸'; position:absolute; left:0; font-size:8px;
+  }
+  .decision-card.approved .decision-item::before { color:var(--verde); }
+  .decision-card.rejected .decision-item::before { color:var(--vermelho); }
+
+  /* ── RIGHT COLUMN ───────────────────────────────────────── */
+  .right {
+    grid-area:right;
+    padding:20px 28px 20px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    position:relative;
+    z-index:10;
+    border-left:1px solid var(--border);
+  }
+
+  /* metrics */
+  .metrics-block {
+    background:var(--glass);
+    border:1px solid var(--border2);
+    border-radius:12px;
+    padding:14px 16px;
+    flex:1;
+  }
+  .metrics-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-top:10px;
+  }
+  .metric-card {
+    background:rgba(255,255,255,0.05);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:10px 10px;
+    position:relative;
+    overflow:hidden;
+  }
+  .metric-card::before {
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0;
+    height:2px;
+  }
+  .metric-card.orange::before { background:var(--laranja); }
+  .metric-card.teal::before   { background:var(--menta); }
+  .metric-card.van::before    { background:var(--baunilha); }
+  .metric-card.green::before  { background:var(--verde); }
+  .metric-name {
+    font-size:8px; font-weight:700; letter-spacing:1px;
+    text-transform:uppercase; color:rgba(255,255,255,0.55);
+    margin-bottom:4px;
+  }
+  .metric-value {
+    font-size:15px; font-weight:900; line-height:1; margin-bottom:3px;
+  }
+  .metric-card.orange .metric-value { color:var(--laranja); }
+  .metric-card.teal   .metric-value { color:var(--menta); }
+  .metric-card.van    .metric-value { color:var(--baunilha); }
+  .metric-card.green  .metric-value { color:var(--verde); }
+  .metric-limit {
+    font-size:8px; color:rgba(255,255,255,0.45); line-height:1.3;
+  }
+
+  /* rule box */
+  .rule-box {
+    background:linear-gradient(135deg,rgba(255,83,21,0.10),rgba(255,83,21,0.04));
+    border:1px solid rgba(255,83,21,0.30);
+    border-radius:10px;
+    padding:12px 14px;
+  }
+  .rule-label {
+    font-size:8.5px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; color:var(--laranja); margin-bottom:8px;
+  }
+  .rule-row {
+    display:flex; align-items:flex-start; gap:8px; margin-bottom:6px;
+  }
+  .rule-dot {
+    width:6px; height:6px; border-radius:50%;
+    background:var(--laranja); margin-top:3px; flex-shrink:0;
+  }
+  .rule-text {
+    font-size:9px; color:rgba(255,255,255,0.80); line-height:1.4;
+  }
+  .rule-text strong { color:#fff; }
+
+  /* ── FOOTER ─────────────────────────────────────────────── */
+  .footer {
+    grid-area:footer;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 36px;
+    border-top:1px solid var(--border);
+    position:relative;
+    z-index:10;
+  }
+  .footer-left {
+    font-size:8px; font-weight:600; letter-spacing:0.5px;
+    color:rgba(255,255,255,0.30);
+  }
+  .watermark {
+    font-size:9px; font-style:italic;
+    color:#BBBBBB; letter-spacing:0.3px;
+  }
+  .footer-tags { display:flex; gap:6px; }
+  .ftag {
+    font-size:8px; font-weight:600; letter-spacing:1px;
+    text-transform:uppercase; color:rgba(255,255,255,0.25);
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.10);
+    padding:3px 8px; border-radius:4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="canvas">
+
+  <!-- decorative blobs -->
+  <div class="blob" style="width:500px;height:500px;top:-200px;right:-100px;background:rgba(137,186,177,0.18);"></div>
+  <div class="blob" style="width:400px;height:400px;bottom:-150px;left:-80px;background:rgba(255,83,21,0.12);"></div>
+  <div class="blob" style="width:300px;height:300px;top:200px;right:400px;background:rgba(42,42,90,0.6);"></div>
+
+  <!-- ── HEADER ── -->
+  <div class="header">
+    <div class="header-left">
+      <div class="logo">FOUR<span>S</span>YS</div>
+      <div class="vline"></div>
+      <div class="title-block">
+        <div class="title-label">Studio QA — Arquitetura de Qualidade</div>
+        <div class="title-main">Visão Geral da Pipeline com <em>Teste de Carga</em></div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="badge">⚡ k6 · JMeter</div>
+      <div class="badge badge-orange">🔴 Quality Gate Obrigatório</div>
+    </div>
+  </div>
+
+  <!-- ── PIPELINE COLUMN ── -->
+  <div class="pipe">
+    <div class="pipe-title">Fluxo da Pipeline</div>
+    <div class="pipe-flow">
+
+      <div class="pipe-step">
+        <div class="pipe-step-inner">
+          <div class="step-icon">📝</div>
+          <div>
+            <div class="step-label">Commit / Pull Request</div>
+          </div>
+        </div>
+      </div>
+      <div class="connector"></div>
+
+      <div class="pipe-step">
+        <div class="pipe-step-inner">
+          <div class="step-icon">🔨</div>
+          <div>
+            <div class="step-label">Build da Aplicação</div>
+          </div>
+        </div>
+      </div>
+      <div class="connector"></div>
+
+      <div class="pipe-step">
+        <div class="pipe-step-inner">
+          <div class="step-icon">🧪</div>
+          <div>
+            <div class="step-label">Testes Unitários</div>
+            <div class="step-sub">xUnit · nUnit</div>
+          </div>
+        </div>
+      </div>
+      <div class="connector"></div>
+
+      <div class="pipe-step">
+        <div class="pipe-step-inner">
+          <div class="step-icon">🔗</div>
+          <div>
+            <div class="step-label">Testes de Integração</div>
+          </div>
+        </div>
+      </div>
+      <div class="connector"></div>
+
+      <div class="pipe-step">
+        <div class="pipe-step-inner">
+          <div class="step-icon">🌐</div>
+          <div>
+            <div class="step-label">Testes de API</div>
+          </div>
+        </div>
+      </div>
+      <div class="connector"></div>
+
+      <div class="pipe-step">
+        <div class="pipe-step-inner">
+          <div class="step-icon">🖥️</div>
+          <div>
+            <div class="step-label">Testes UI Smoke</div>
+            <div class="step-sub">Selenium · Playwright</div>
+          </div>
+        </div>
+      </div>
+      <div class="connector"></div>
+
+      <div class="pipe-step">
+        <div class="pipe-step-inner" style="background:rgba(137,186,177,0.12);border-color:rgba(137,186,177,0.40);">
+          <div class="step-icon" style="background:rgba(137,186,177,0.20);">🚀</div>
+          <div>
+            <div class="step-label" style="color:var(--menta);">Deploy — Homologação</div>
+            <div class="step-sub">Staging / HML</div>
+          </div>
+        </div>
+      </div>
+      <div class="connector thick"></div>
+
+      <div class="pipe-step">
+        <div class="pipe-step-inner" style="background:rgba(255,226,169,0.10);border-color:rgba(255,226,169,0.35);">
+          <div class="step-icon" style="background:rgba(255,226,169,0.15);">💨</div>
+          <div>
+            <div class="step-label" style="color:var(--baunilha);">Smoke Test do Ambiente</div>
+          </div>
+        </div>
+      </div>
+      <div class="connector thick"></div>
+
+      <div class="pipe-step highlight">
+        <div class="pipe-step-inner">
+          <div class="step-icon">⚡</div>
+          <div>
+            <div class="step-label">Teste de Carga</div>
+            <div class="step-sub">k6 · JMeter</div>
+          </div>
+        </div>
+      </div>
+      <div class="connector thick"></div>
+
+      <div class="pipe-step highlight">
+        <div class="pipe-step-inner" style="background:rgba(255,83,21,0.20);border-color:rgba(255,83,21,0.60);">
+          <div class="step-icon" style="background:rgba(255,83,21,0.30);">📊</div>
+          <div>
+            <div class="step-label">Validação de Métricas</div>
+            <div class="step-sub">P95 · Error Rate · CPU</div>
+          </div>
+        </div>
+      </div>
+      <div class="connector thick"></div>
+
+      <!-- decision indicator -->
+      <div style="display:flex;align-items:center;gap:8px;margin-left:4px;margin-top:2px;">
+        <div style="display:flex;align-items:center;gap:6px;padding:5px 10px;background:rgba(72,187,120,0.12);border:1px solid rgba(72,187,120,0.35);border-radius:6px;">
+          <span style="font-size:10px;">✅</span>
+          <span style="font-size:9px;font-weight:800;color:var(--verde);">Deploy Prod</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;padding:5px 10px;background:rgba(252,94,94,0.12);border:1px solid rgba(252,94,94,0.35);border-radius:6px;">
+          <span style="font-size:10px;">❌</span>
+          <span style="font-size:9px;font-weight:800;color:var(--vermelho);">Bloqueado</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── MIDDLE COLUMN ── -->
+  <div class="mid">
+
+    <!-- O que o teste de carga valida -->
+    <div class="context-block">
+      <div class="block-label">⚙️ Por que executar após deploy em homologação?</div>
+      <div style="font-size:9px;color:rgba(255,255,255,0.60);margin-bottom:10px;line-height:1.5;">
+        O sistema precisa estar <strong style="color:#fff;">completo e rodando</strong>, simulando aplicação e recursos de produção.
+        O teste valida todos os layers simultaneamente:
+      </div>
+      <div class="validates-grid">
+        <div class="val-item">
+          <span class="val-icon">🌐</span>
+          <div class="val-label">APIs</div>
+        </div>
+        <div class="val-item">
+          <span class="val-icon">🗄️</span>
+          <div class="val-label">Banco de Dados</div>
+        </div>
+        <div class="val-item">
+          <span class="val-icon">🖥️</span>
+          <div class="val-label">Infra&shy;estrutura</div>
+        </div>
+        <div class="val-item">
+          <span class="val-icon">🔌</span>
+          <div class="val-label">Rede</div>
+        </div>
+        <div class="val-item">
+          <span class="val-icon">⚖️</span>
+          <div class="val-label">Balancea&shy;dores</div>
+        </div>
+        <div class="val-item">
+          <span class="val-icon">💾</span>
+          <div class="val-label">Cache</div>
+        </div>
+        <div class="val-item">
+          <span class="val-icon">🔗</span>
+          <div class="val-label">Integrações Externas</div>
+        </div>
+        <div class="val-item" style="background:rgba(255,83,21,0.10);border-color:rgba(255,83,21,0.30);">
+          <span class="val-icon">📈</span>
+          <div class="val-label" style="color:var(--laranja);">Sistema Completo</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decision Gate -->
+    <div class="decision-block">
+      <div class="block-label">🚦 Regra de Decisão — Quality Gate Automático</div>
+      <div style="font-size:9px;color:rgba(255,255,255,0.55);margin-bottom:2px;line-height:1.4;">
+        A pipeline avalia todas as métricas automaticamente. Resultado é binário:
+      </div>
+      <div class="decision-grid">
+        <div class="decision-card approved">
+          <div class="decision-title">
+            <span style="font-size:18px;">✅</span> APROVADO
+          </div>
+          <div class="decision-item">Todas as métricas dentro dos limites</div>
+          <div class="decision-item"><strong>Pipeline aprova automaticamente</strong></div>
+          <div class="decision-item"><strong>Release liberado para produção</strong></div>
+          <div class="decision-item">Sem intervenção manual necessária</div>
+        </div>
+        <div class="decision-card rejected">
+          <div class="decision-title">
+            <span style="font-size:18px;">❌</span> REPROVADO
+          </div>
+          <div class="decision-item">Alguma métrica fora do limite</div>
+          <div class="decision-item"><strong>Pipeline falha automaticamente</strong></div>
+          <div class="decision-item"><strong>Deploy para produção bloqueado</strong></div>
+          <div class="decision-item">Time analisa · ajusta · corrige</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── RIGHT COLUMN ── -->
+  <div class="right">
+
+    <!-- Métricas -->
+    <div class="metrics-block">
+      <div class="block-label">📊 Critérios de Aprovação — Métricas Avaliadas</div>
+      <div style="font-size:9px;color:rgba(255,255,255,0.50);margin-bottom:2px;">
+        Limites definidos antes da execução. Avaliação automática pela pipeline.
+      </div>
+      <div class="metrics-grid">
+
+        <div class="metric-card orange">
+          <div class="metric-name">Tempo de Resposta</div>
+          <div class="metric-value">&lt; 2s</div>
+          <div class="metric-limit">Média sob carga esperada</div>
+        </div>
+
+        <div class="metric-card teal">
+          <div class="metric-name">Tempo P95</div>
+          <div class="metric-value">&lt; 3s</div>
+          <div class="metric-limit">95% das requisições</div>
+        </div>
+
+        <div class="metric-card van">
+          <div class="metric-name">Taxa de Erro</div>
+          <div class="metric-value">&lt; 1%</div>
+          <div class="metric-limit">Erros 4xx / 5xx</div>
+        </div>
+
+        <div class="metric-card green">
+          <div class="metric-name">Throughput</div>
+          <div class="metric-value">≥ SLA</div>
+          <div class="metric-limit">Requisições/seg mínimas</div>
+        </div>
+
+        <div class="metric-card orange">
+          <div class="metric-name">CPU</div>
+          <div class="metric-value">&lt; 70%</div>
+          <div class="metric-limit">Uso máximo sob carga</div>
+        </div>
+
+        <div class="metric-card teal">
+          <div class="metric-name">Memória</div>
+          <div class="metric-value">&lt; 80%</div>
+          <div class="metric-limit">Sem memory leak</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Rule Box -->
+    <div class="rule-box">
+      <div class="rule-label">📋 Como definir os limites</div>
+      <div class="rule-row">
+        <div class="rule-dot"></div>
+        <div class="rule-text"><strong>Baseline Test:</strong> executar antes da migração SaaS para ter referência real</div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-dot"></div>
+        <div class="rule-text"><strong>SLA negociado:</strong> negócio + TI aprovam os thresholds antes do primeiro teste</div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-dot"></div>
+        <div class="rule-text"><strong>DataForge:</strong> massa de dados sem vício — essencial para resultados válidos</div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-dot" style="background:var(--menta);"></div>
+        <div class="rule-text" style="color:rgba(255,255,255,0.60);"><strong style="color:var(--menta);">Valores acima</strong> são referências de mercado. Os limites reais devem ser validados com Henrique Santos / Natalia Marques (Zurich)</div>
+      </div>
+    </div>
+
+    <!-- acelerador callout -->
+    <div style="background:rgba(137,186,177,0.08);border:1px solid rgba(137,186,177,0.25);border-radius:10px;padding:10px 14px;">
+      <div style="font-size:8.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--menta);margin-bottom:6px;">Foursys Aceleradores</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <div style="background:rgba(137,186,177,0.12);border:1px solid rgba(137,186,177,0.30);border-radius:6px;padding:4px 8px;font-size:8px;font-weight:700;color:var(--menta);">⚗️ DataForge</div>
+        <div style="background:rgba(255,83,21,0.10);border:1px solid rgba(255,83,21,0.30);border-radius:6px;padding:4px 8px;font-size:8px;font-weight:700;color:var(--laranja);">📊 Dashboard QA</div>
+        <div style="background:rgba(255,226,169,0.10);border:1px solid rgba(255,226,169,0.30);border-radius:6px;padding:4px 8px;font-size:8px;font-weight:700;color:var(--baunilha);">🔀 Shift-Left</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <div class="footer">
+    <div class="footer-left">Foursys Studio QA · Zurich Insurance Group · 2026</div>
+    <div class="footer-tags">
+      <span class="ftag">k6</span>
+      <span class="ftag">Azure DevOps</span>
+      <span class="ftag">CI/CD</span>
+      <span class="ftag">Selenium Grid</span>
+      <span class="ftag">DataForge</span>
+    </div>
+    <div class="watermark">powered by solution center</div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aceleradores de Automação — Foursys</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange:   #FF5315;
+    --orange-d: #CC4010;
+    --navy:     #222239;
+    --teal:     #89BAB1;
+    --teal-d:   #5F9E95;
+    --mint:     #7BB5AC;
+    --bg:       #F7F7F5;
+    --white:    #FFFFFF;
+    --gray-100: #F3F3F1;
+    --gray-200: #E8E8E6;
+    --gray-400: #AAAAAA;
+    --gray-600: #666666;
+    --gray-800: #444444;
+    --mono:     'JetBrains Mono', monospace;
+    --sans:     'Nunito', sans-serif;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: #2a2a2a;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--sans);
+  }
+
+  /* Slide wrapper — fixed 16:9 */
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 36px 48px 32px;
+    gap: 20px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+  }
+
+  /* Subtle noise texture overlay */
+  .slide::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── HEADER ─────────────────────────── */
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative; z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .header-accent {
+    width: 4px;
+    height: 48px;
+    background: var(--orange);
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .header-text h1 {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .header-text p {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--gray-400);
+    margin-top: 5px;
+    letter-spacing: 0.01em;
+  }
+
+  /* Foursys logo */
+  .logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .logo img {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* ── CARDS ROW ───────────────────────── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    flex: 1;
+    position: relative; z-index: 1;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--gray-200);
+    box-shadow: 0 3px 20px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+
+  /* Colored top accent bar */
+  .card-bar {
+    height: 5px;
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  /* Watermark number */
+  .card-num {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 62px;
+    font-weight: 900;
+    color: var(--gray-100);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .card-body {
+    padding: 14px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    position: relative; z-index: 1;
+  }
+
+  /* Icon */
+  .card-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .card-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Name & label */
+  .card-name {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .card-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  .sep {
+    height: 1px;
+    background: var(--gray-200);
+    margin: 0 -16px;
+  }
+
+  .card-desc {
+    font-size: 11px;
+    color: var(--gray-600);
+    line-height: 1.65;
+  }
+
+  /* Tech badges */
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    font-weight: 500;
+    background: var(--navy);
+    color: rgba(255,255,255,0.85);
+    padding: 3px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+  }
+
+  /* Metric footer */
+  .card-metric {
+    padding: 10px 16px 14px;
+    border-top: 1px solid var(--gray-200);
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+
+  .metric-value {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .metric-caption {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    color: var(--gray-400);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+
+  /* Per-card accent colors */
+  .c1 .card-bar  { background: var(--orange); }
+  .c1 .card-label { color: var(--orange); }
+
+  .c2 .card-bar  { background: var(--teal); }
+  .c2 .card-label { color: var(--teal-d); }
+
+  .c3 .card-bar  { background: var(--orange-d); }
+  .c3 .card-label { color: var(--orange-d); }
+
+  .c4 .card-bar  { background: var(--mint); }
+  .c4 .card-label { color: var(--teal-d); }
+
+  .c5 .card-bar  { background: var(--navy); }
+  .c5 .card-label { color: var(--navy); }
+</style>
+</head>
+<body>
+
+<div class="slide">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="header-accent"></div>
+      <div class="header-text">
+        <h1>ACELERADORES DE AUTOMAÇÃO</h1>
+        <p>Soluções que aceleram entrega, reduzem retrabalho e ampliam cobertura de testes</p>
+      </div>
+    </div>
+    <div class="logo">
+      <img src="./logo_foursys_claro.png" alt="Foursys">
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards">
+
+    <!-- CARD 1 — QA Funcional -->
+    <div class="card c1">
+      <div class="card-bar"></div>
+      <div class="card-num">01</div>
+      <div class="card-body">
+        <div class="card-icon">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#222239" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="30" height="20" rx="2"/>
+            <line x1="12" y1="31" x2="24" y2="31"/>
+            <line x1="9" y1="31" x2="27" y2="31"/>
+            <circle cx="18" cy="15" r="3"/>
+            <path d="M11 21c1.2-3.3 4-5.5 7-5.5s5.8 2.2 7 5.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-name">QA Funcional</div>
+          <div class="card-label">QA FRONTEND</div>
+        </div>
+        <div class="sep"></div>
+        <p class="card-desc">Agente Automatizador com Cypress e Python. Gera +120 cenários/mês com cobertura end-to-end de interfaces.</p>
+        <div class="badges">
+          <span class="badge">cypress</span>
+          <span class="badge">python</span>
+          <span class="badge">robot</span>
+        </div>
+      </div>
+      <div class="card-metric">
+        <div class="metric-value">+6x</div>
+        <div class="metric-caption">cenários vs processo manual</div>
+      </div>
+    </div>
+
+    <!-- CARD 2 — Massa de Dados -->
+    <div class="card c2">
+      <div class="card-bar"></div>
+      <div class="card-num">02</div>
+      <div class="card-body">
+        <div class="card-icon">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#222239" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="18" cy="9" rx="11" ry="4"/>
+            <path d="M7 9v6c0 2.2 4.9 4 11 4s11-1.8 11-4V9"/>
+            <path d="M7 15v6c0 2.2 4.9 4 11 4s11-1.8 11-4v-6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-name">Massa de Dados</div>
+          <div class="card-label">GERAÇÃO SINTÉTICA</div>
+        </div>
+        <div class="sep"></div>
+        <p class="card-desc">Gerador Sintético cria massa integrada em 1 dia, eliminando vícios de dados em qualquer volume de testes.</p>
+        <div class="badges">
+          <span class="badge">python</span>
+          <span class="badge">sql</span>
+        </div>
+      </div>
+      <div class="card-metric">
+        <div class="metric-value">+70%</div>
+        <div class="metric-caption">cobertura de testes funcionais</div>
+      </div>
+    </div>
+
+    <!-- CARD 3 — API Automation -->
+    <div class="card c3">
+      <div class="card-bar"></div>
+      <div class="card-num">03</div>
+      <div class="card-body">
+        <div class="card-icon">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#222239" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="13,10 7,18 13,26"/>
+            <polyline points="23,10 29,18 23,26"/>
+            <line x1="16" y1="7" x2="20" y2="29"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-name">API Automation</div>
+          <div class="card-label">TESTES DE BACKEND</div>
+        </div>
+        <div class="sep"></div>
+        <p class="card-desc">Automação via prompts estruturados e cURL. Validação de status codes, contratos e estruturas de resposta.</p>
+        <div class="badges">
+          <span class="badge">postman</span>
+          <span class="badge">curl</span>
+          <span class="badge">python</span>
+        </div>
+      </div>
+      <div class="card-metric">
+        <div class="metric-value">+30%</div>
+        <div class="metric-caption">produtividade em endpoints</div>
+      </div>
+    </div>
+
+    <!-- CARD 4 — IA & Smart Testing -->
+    <div class="card c4">
+      <div class="card-bar"></div>
+      <div class="card-num">04</div>
+      <div class="card-body">
+        <div class="card-icon">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#222239" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6c-5.5 0-10 4-10 9 0 3 1.5 5.7 3.8 7.4L11 27h14l-.8-4.6C26.5 20.7 28 18 28 15c0-5-4.5-9-10-9z"/>
+            <line x1="14" y1="27" x2="22" y2="27"/>
+            <line x1="15" y1="30" x2="21" y2="30"/>
+            <line x1="18" y1="11" x2="18" y2="19"/>
+            <line x1="14" y1="15" x2="22" y2="15"/>
+            <circle cx="14" cy="13" r="1.2" fill="#222239" stroke="none"/>
+            <circle cx="22" cy="13" r="1.2" fill="#222239" stroke="none"/>
+            <circle cx="14" cy="17" r="1.2" fill="#222239" stroke="none"/>
+            <circle cx="22" cy="17" r="1.2" fill="#222239" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-name">IA & Smart Testing</div>
+          <div class="card-label">INTELIGÊNCIA ARTIFICIAL</div>
+        </div>
+        <div class="sep"></div>
+        <p class="card-desc">Agentes de IA geram e analisam testes automaticamente. Criação de 15min reduzida a segundos por endpoint.</p>
+        <div class="badges">
+          <span class="badge">ai agents</span>
+          <span class="badge">llm</span>
+        </div>
+      </div>
+      <div class="card-metric">
+        <div class="metric-value">+10x</div>
+        <div class="metric-caption">velocidade na criação de testes</div>
+      </div>
+    </div>
+
+    <!-- CARD 5 — Dashboard QA -->
+    <div class="card c5">
+      <div class="card-bar"></div>
+      <div class="card-num">05</div>
+      <div class="card-body">
+        <div class="card-icon">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#222239" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="30" height="22" rx="2"/>
+            <line x1="3" y1="12" x2="33" y2="12"/>
+            <rect x="7" y="16" width="5" height="7" rx="1" fill="rgba(34,34,57,0.12)"/>
+            <rect x="15" y="14" width="5" height="9" rx="1" fill="rgba(34,34,57,0.12)"/>
+            <rect x="23" y="18" width="5" height="5" rx="1" fill="rgba(34,34,57,0.12)"/>
+            <line x1="12" y1="31" x2="24" y2="31"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-name">Dashboard QA</div>
+          <div class="card-label">KPIs DE QUALIDADE</div>
+        </div>
+        <div class="sep"></div>
+        <p class="card-desc">05 KPIs: Planejado vs Executado, Defeitos, Status, Categoria e Frente. Acompanhamento diário de qualidade.</p>
+        <div class="badges">
+          <span class="badge">powerbi</span>
+          <span class="badge">grafana</span>
+        </div>
+      </div>
+      <div class="card-metric">
+        <div class="metric-value">+80%</div>
+        <div class="metric-caption">visibilidade sobre qualidade</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

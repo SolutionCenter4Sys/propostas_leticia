@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Questionário — Instrutor Treinamento React · SIAS</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #F0F4FA;
+      color: #1E293B;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #222239 0%, #2E2E55 100%);
+      padding: 32px 48px 24px;
+      border-bottom: 4px solid #FF5315;
+    }
+    .header-tag {
+      display: inline-block;
+      background: #FF5315;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .header h1 {
+      color: #FFFFFF;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .header p {
+      color: #94A3B8;
+      font-size: 13px;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    .header-meta {
+      display: flex;
+      gap: 24px;
+      margin-top: 16px;
+    }
+    .meta-item {
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+    .meta-item strong { color: #FF5315; }
+
+    /* ── INTRO BOX ── */
+    .intro {
+      background: #FFF7ED;
+      border-left: 4px solid #FF5315;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 28px 48px 0;
+      font-size: 13px;
+      color: #7C3A12;
+      line-height: 1.6;
+    }
+    .intro strong { color: #C2410C; }
+
+    /* ── FORM CONTAINER ── */
+    .form-wrap {
+      max-width: 860px;
+      margin: 28px auto;
+      padding: 0 24px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      background: #FFFFFF;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .section-header {
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .icon-blue   { background: #EFF6FF; }
+    .icon-orange { background: #FFF7ED; }
+    .icon-green  { background: #F0FDF4; }
+    .icon-purple { background: #F5F3FF; }
+    .icon-teal   { background: #F0FDFA; }
+
+    .section-title { font-size: 15px; font-weight: 700; color: #1E293B; }
+    .section-sub   { font-size: 12px; color: #64748B; margin-top: 2px; }
+
+    .section-body { padding: 20px 24px; }
+
+    /* ── QUESTION ── */
+    .question {
+      margin-bottom: 22px;
+    }
+    .question:last-child { margin-bottom: 0; }
+
+    .q-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 7px;
+      line-height: 1.4;
+    }
+    .q-num {
+      display: inline-block;
+      background: #222239;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 20px;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+    .q-hint {
+      font-size: 11px;
+      color: #94A3B8;
+      font-weight: 400;
+      display: block;
+      margin-top: 3px;
+      margin-left: 27px;
+      font-style: italic;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #1E293B;
+      background: #FAFBFF;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      margin-top: 4px;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #222239;
+      box-shadow: 0 0 0 3px rgba(34,34,57,0.08);
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+
+    /* ── GRID ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+    /* ── RADIO / CHECK GROUP ── */
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .opt-label:hover { border-color: #222239; color: #222239; }
+    .opt-label input { accent-color: #222239; }
+    .opt-label input:checked + span,
+    .opt-label:has(input:checked) {
+      color: #222239;
+    }
+    .opt-label:has(input:checked) {
+      border-color: #222239;
+      background: #F0F0F8;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid #F1F5F9;
+      margin: 18px 0;
+    }
+
+    /* ── MODULE TABLE ── */
+    .module-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+    .module-table th {
+      background: #F8FAFC;
+      padding: 8px 12px;
+      text-align: left;
+      font-weight: 700;
+      color: #475569;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid #E2E8F0;
+    }
+    .module-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid #F1F5F9;
+      vertical-align: middle;
+    }
+    .module-table td input,
+    .module-table td textarea {
+      margin-top: 0;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+    .module-table td textarea { min-height: 56px; }
+    .module-table .col-n { width: 32px; text-align: center; color: #94A3B8; font-weight: 700; }
+    .module-table .col-tema { width: 22%; }
+    .module-table .col-h { width: 9%; }
+    .module-table .col-desc { }
+
+    /* ── SUBMIT ── */
+    .submit-area {
+      text-align: center;
+      padding: 10px 0 30px;
+    }
+    .btn-submit {
+      background: linear-gradient(135deg, #222239, #FF5315);
+      color: #fff;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 16px rgba(255,83,21,0.25);
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-submit:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .btn-print {
+      background: #F1F5F9;
+      color: #475569;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 12px;
+      transition: background 0.15s;
+    }
+    .btn-print:hover { background: #E2E8F0; }
+
+    /* ── TOAST ── */
+    #toast {
+      display: none;
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #222239;
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #94A3B8;
+      padding: 20px 0 8px;
+      font-style: italic;
+    }
+    .footer strong { color: #FF5315; font-style: normal; }
+
+    @media print {
+      body { background: white; }
+      .btn-submit, .btn-print, #toast { display: none !important; }
+      .header { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-tag">Uso Interno · Foursys</div>
+  <h1>📋 Questionário de Alinhamento — Instrutor</h1>
+  <p>Treinamento Técnico: React + .NET + Containers · Cliente: SIAS</p>
+  <div class="header-meta">
+    <div class="meta-item">Turma: <strong>15 pessoas · Dev Front React Sênior</strong></div>
+    <div class="meta-item">Carga: <strong>40h · 10 sessões · 4h/sessão · 2x/semana</strong></div>
+    <div class="meta-item">Formato: <strong>100% Remoto · Aulas Gravadas</strong></div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="intro">
+  <strong>Olá, instrutor!</strong> Este questionário foi preparado para alinhar os detalhes do treinamento antes da proposta final ser enviada à SIAS.
+  Por favor, preencha com o máximo de detalhes possível — especialmente sobre carga horária, conteúdo e uso do contexto do projeto atual.
+  Quando finalizar, clique em <strong>"Copiar Respostas"</strong> e envie para a Letícia.
+</div>
+
+<form class="form-wrap" id="form">
+
+  <!-- ══ 1. IDENTIFICAÇÃO ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-blue">👤</div>
+      <div>
+        <div class="section-title">1. Identificação do Instrutor</div>
+        <div class="section-sub">Dados básicos para registro da proposta</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="grid-2">
+        <div class="question">
+          <label class="q-label"><span class="q-num">1</span> Nome completo</label>
+          <input type="text" id="q1" placeholder="Seu nome"/>
+        </div>
+        <div class="question">
+          <label class="q-label"><span class="q-num">2</span> E-mail / contato</label>
+          <input type="email" id="q2" placeholder="seu@foursys.com.br"/>
+        </div>
+      </div>
+      <div class="question">
+        <label class="q-label"><span class="q-num">3</span> Você já ministrou treinamentos similares (React / .NET / Containers)?</label>
+        <span class="q-hint">Se sim, descreva brevemente — ajuda a contextualizar sua experiência na proposta</span>
+        <textarea id="q3" placeholder="Ex: Sim, já ministrei treinamento de React para equipe da [empresa X], turma de 12 pessoas, 32h..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 2. TEMPO E PREPARAÇÃO ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-orange">⏱️</div>
+      <div>
+        <div class="section-title">2. Carga Horária e Tempo de Preparação</div>
+        <div class="section-sub">Validação da estrutura de tempo — 40h previstas divididas em React, .NET e Containers</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">4</span> A carga de 40h total (10 sessões × 4h) é suficiente para cobrir React + .NET + Containers com qualidade?</label>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="q4" value="sim"/> <span>Sim, está adequada</span></label>
+          <label class="opt-label"><input type="radio" name="q4" value="parcial"/> <span>Parcialmente — precisaria de ajuste</span></label>
+          <label class="opt-label"><input type="radio" name="q4" value="nao"/> <span>Não — carga insuficiente</span></label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">5</span> Se precisar ajustar, qual seria a carga ideal por tecnologia?</label>
+        <span class="q-hint">Preencha em horas. Total atual = 40h</span>
+        <div class="grid-3">
+          <div>
+            <label style="font-size:12px;color:#64748B;font-weight:600;">React</label>
+            <input type="number" id="q5a" placeholder="ex: 20h" min="0" max="40"/>
+          </div>
+          <div>
+            <label style="font-size:12px;color:#64748B;font-weight:600;">.NET + Containers</label>
+            <input type="number" id="q5b" placeholder="ex: 12h" min="0" max="40"/>
+          </div>
+          <div>
+            <label style="font-size:12px;color:#64748B;font-weight:600;">Prática Integrada</label>
+            <input type="number" id="q5c" placeholder="ex: 8h" min="0" max="40"/>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider"/>
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">6</span> Quanto tempo você precisará para preparar o material do treinamento?</label>
+        <span class="q-hint">Inclua: criação de slides, exercícios, ambiente de labs, gravações de teste etc.</span>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="q6" value="1s"/> <span>Até 1 semana</span></label>
+          <label class="opt-label"><input type="radio" name="q6" value="2s"/> <span>1 a 2 semanas</span></label>
+          <label class="opt-label"><input type="radio" name="q6" value="3s"/> <span>2 a 3 semanas</span></label>
+          <label class="opt-label"><input type="radio" name="q6" value="4s"/> <span>Mais de 3 semanas</span></label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">7</span> Você tem disponibilidade para iniciar o treinamento em até quantas semanas?</label>
+        <span class="q-hint">Considerando sua preparação + disponibilidade de agenda</span>
+        <input type="text" id="q7" placeholder="Ex: Em até 3 semanas a partir da confirmação do cliente"/>
+      </div>
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">8</span> O formato 2 sessões/semana (4h cada) é viável para você? Tem preferência de dia/horário?</label>
+        <textarea id="q8" placeholder="Ex: Sim, prefiro terças e quintas a partir das 14h..."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ 3. CONTEÚDO — TEORIA E PRÁTICA ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-green">📚</div>
+      <div>
+        <div class="section-title">3. Conteúdo — Teórico e Prático</div>
+        <div class="section-sub">Estrutura das aulas, divisão entre teoria e prática, e nível de profundidade</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">9</span> Qual a divisão ideal entre teoria e prática nas sessões?</label>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="q9" value="30-70"/> <span>30% teoria / 70% prática</span></label>
+          <label class="opt-label"><input type="radio" name="q9" value="50-50"/> <span>50% / 50%</span></label>
+          <label class="opt-label"><input type="radio" name="q9" value="70-30"/> <span>70% teoria / 30% prática</span></label>
+          <label class="opt-label"><input type="radio" name="q9" value="varia"/> <span>Varia por módulo</span></label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">10</span> Como você estruturaria os módulos do treinamento? Preencha a tabela abaixo:</label>
+        <span class="q-hint">Adicione os módulos previstos, carga estimada e uma descrição breve do que será abordado</span>
+        <table class="module-table">
+          <thead>
+            <tr>
+              <th class="col-n">#</th>
+              <th class="col-tema">Módulo / Tema</th>
+              <th class="col-h">Horas</th>
+              <th class="col-desc">O que será abordado (teoria + prática)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-n">1</td>
+              <td><input type="text" id="m1t" placeholder="Ex: React Avançado"/></td>
+              <td><input type="number" id="m1h" placeholder="8h" min="0"/></td>
+              <td><textarea id="m1d" placeholder="Ex: Hooks avançados, Context API, performance com memo e useCallback..."></textarea></td>
+            </tr>
+            <tr>
+              <td class="col-n">2</td>
+              <td><input type="text" id="m2t" placeholder="Ex: .NET Core"/></td>
+              <td><input type="number" id="m2h" placeholder="10h" min="0"/></td>
+              <td><textarea id="m2d" placeholder="Ex: APIs RESTful, Entity Framework, autenticação JWT..."></textarea></td>
+            </tr>
+            <tr>
+              <td class="col-n">3</td>
+              <td><input type="text" id="m3t" placeholder="Ex: Containers (Docker/K8s)"/></td>
+              <td><input type="number" id="m3h" placeholder="10h" min="0"/></td>
+              <td><textarea id="m3d" placeholder="Ex: Docker compose, CI/CD, deploy em K8s..."></textarea></td>
+            </tr>
+            <tr>
+              <td class="col-n">4</td>
+              <td><input type="text" id="m4t" placeholder="Ex: Projeto Integrador"/></td>
+              <td><input type="number" id="m4h" placeholder="12h" min="0"/></td>
+              <td><textarea id="m4d" placeholder="Ex: Mini-projeto full stack usando os três temas, simulando cenário real..."></textarea></td>
+            </tr>
+            <tr>
+              <td class="col-n">5</td>
+              <td><input type="text" id="m5t" placeholder="(Opcional)"/></td>
+              <td><input type="number" id="m5h" placeholder="" min="0"/></td>
+              <td><textarea id="m5d" placeholder=""></textarea></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <hr class="divider"/>
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">11</span> Como serão os exercícios práticos? Qual o formato ideal?</label>
+        <div class="options">
+          <label class="opt-label"><input type="checkbox" name="q11" value="labs"/> <span>Labs guiados (passo a passo)</span></label>
+          <label class="opt-label"><input type="checkbox" name="q11" value="desafios"/> <span>Desafios/challengers</span></label>
+          <label class="opt-label"><input type="checkbox" name="q11" value="projeto"/> <span>Projeto prático contínuo</span></label>
+          <label class="opt-label"><input type="checkbox" name="q11" value="quiz"/> <span>Quiz/avaliações por módulo</span></label>
+          <label class="opt-label"><input type="checkbox" name="q11" value="code-review"/> <span>Code review em grupo</span></label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">12</span> Os alunos precisam de algum ambiente ou ferramenta configurada antes das aulas?</label>
+        <span class="q-hint">Ex: Node.js, .NET SDK, Docker Desktop, VS Code com extensões, conta GitHub, etc.</span>
+        <textarea id="q12" placeholder="Liste os pré-requisitos de ambiente que o aluno deve ter antes da primeira sessão..."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ 4. CONTEXTO DO PROJETO ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-purple">🔗</div>
+      <div>
+        <div class="section-title">4. Uso do Contexto do Projeto Atual (SIAS)</div>
+        <div class="section-sub">Como adaptar o treinamento à realidade do projeto em andamento</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">13</span> Você tem acesso ao contexto do projeto atual da SIAS? (stack, arquitetura, dores do time)</label>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="q13" value="sim"/> <span>Sim, conheço bem o projeto</span></label>
+          <label class="opt-label"><input type="radio" name="q13" value="parcial"/> <span>Parcialmente</span></label>
+          <label class="opt-label"><input type="radio" name="q13" value="nao"/> <span>Não, precisaria de briefing</span></label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">14</span> É possível usar casos e exemplos reais do projeto SIAS nas aulas práticas?</label>
+        <span class="q-hint">Ex: componentes do sistema, integrações, problemas reais que o time enfrenta</span>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="q14" value="sim"/> <span>Sim, totalmente viável</span></label>
+          <label class="opt-label"><input type="radio" name="q14" value="parcial"/> <span>Em partes — alguns são sensíveis</span></label>
+          <label class="opt-label"><input type="radio" name="q14" value="nao"/> <span>Não recomendo (dados sensíveis)</span></label>
+          <label class="opt-label"><input type="radio" name="q14" value="mock"/> <span>Usar dados mockados similares</span></label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">15</span> Se puder usar o contexto real, quais cenários do projeto você utilizaria como base para as aulas?</label>
+        <span class="q-hint">Ex: tela de cadastro, consumo de API de planos previdenciários, deploy de microserviço...</span>
+        <textarea id="q15" placeholder="Descreva os cenários reais do projeto que poderiam virar exercícios ou cases práticos..."></textarea>
+      </div>
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">16</span> Quais são as maiores dores técnicas do time que este treinamento deveria resolver?</label>
+        <span class="q-hint">Isso vai diretamente para a proposta — quanto mais específico, mais forte fica o argumento de venda</span>
+        <textarea id="q16" placeholder="Ex: O time tem dificuldade com gerenciamento de estado global, não conhece Docker, nunca fez deploy conteinerizado..."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ 5. ENTREGÁVEIS E CERTIFICAÇÃO ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon icon-teal">🏅</div>
+      <div>
+        <div class="section-title">5. Entregáveis e Certificação</div>
+        <div class="section-sub">Material, gravações e critério para emissão do certificado Foursys</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">17</span> Quais materiais você entregará aos participantes?</label>
+        <div class="options">
+          <label class="opt-label"><input type="checkbox" name="q17" value="slides"/> <span>Slides (PDF)</span></label>
+          <label class="opt-label"><input type="checkbox" name="q17" value="repo"/> <span>Repositório GitHub com código</span></label>
+          <label class="opt-label"><input type="checkbox" name="q17" value="gravacao"/> <span>Gravação das sessões</span></label>
+          <label class="opt-label"><input type="checkbox" name="q17" value="apostila"/> <span>Apostila / material de apoio</span></label>
+          <label class="opt-label"><input type="checkbox" name="q17" value="exercicios"/> <span>Lista de exercícios extras</span></label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">18</span> Qual seria o critério para emissão do certificado Foursys?</label>
+        <span class="q-hint">Ex: frequência mínima, entrega de projeto, avaliação...</span>
+        <textarea id="q18" placeholder="Ex: Frequência mínima de 75% + entrega do projeto integrador na última sessão..."></textarea>
+      </div>
+
+      <div class="question">
+        <label class="q-label"><span class="q-num">19</span> Há alguma observação, dúvida ou ponto de atenção que queira levantar antes de fechar a proposta?</label>
+        <textarea id="q19" placeholder="Espaço livre para qualquer consideração importante..."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTÕES -->
+  <div class="submit-area">
+    <button type="button" class="btn-print" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+    <button type="button" class="btn-submit" onclick="copiarRespostas()">📋 Copiar Respostas para Enviar</button>
+  </div>
+
+</form>
+
+<div class="footer">
+  Foursys · Uso Interno · Treinamento SIAS &nbsp;|&nbsp; <strong>powered by solution center</strong>
+</div>
+
+<div id="toast">✅ Respostas copiadas! Cole no e-mail ou WhatsApp.</div>
+
+<script>
+function getRadio(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : '(não respondido)';
+}
+function getCheckboxes(name) {
+  const els = document.querySelectorAll(`input[name="${name}"]:checked`);
+  if (!els.length) return '(nenhum selecionado)';
+  return Array.from(els).map(e => e.value).join(', ');
+}
+function val(id) {
+  const el = document.getElementById(id);
+  return el && el.value.trim() ? el.value.trim() : '(não respondido)';
+}
+
+function copiarRespostas() {
+  const linhas = [
+    '============================',
+    'QUESTIONÁRIO — INSTRUTOR TREINAMENTO REACT · SIAS',
+    'Foursys · uso interno',
+    '============================\n',
+    '[ 1. IDENTIFICAÇÃO ]',
+    `Nome: ${val('q1')}`,
+    `E-mail: ${val('q2')}`,
+    `Experiência prévia em treinamentos: ${val('q3')}`,
+    '',
+    '[ 2. CARGA HORÁRIA E PREPARAÇÃO ]',
+    `40h são suficientes? ${getRadio('q4')}`,
+    `Horas por área — React: ${val('q5a')}h | .NET+Containers: ${val('q5b')}h | Prática: ${val('q5c')}h`,
+    `Tempo de preparação: ${getRadio('q6')}`,
+    `Disponibilidade para início: ${val('q7')}`,
+    `Dias/horários disponíveis: ${val('q8')}`,
+    '',
+    '[ 3. CONTEÚDO TEÓRICO E PRÁTICO ]',
+    `Divisão teoria/prática: ${getRadio('q9')}`,
+    '',
+    'MÓDULOS:',
+    `  1. ${val('m1t')} — ${val('m1h')}h: ${val('m1d')}`,
+    `  2. ${val('m2t')} — ${val('m2h')}h: ${val('m2d')}`,
+    `  3. ${val('m3t')} — ${val('m3h')}h: ${val('m3d')}`,
+    `  4. ${val('m4t')} — ${val('m4h')}h: ${val('m4d')}`,
+    `  5. ${val('m5t')} — ${val('m5h')}h: ${val('m5d')}`,
+    '',
+    `Formato dos exercícios: ${getCheckboxes('q11')}`,
+    `Pré-requisitos de ambiente: ${val('q12')}`,
+    '',
+    '[ 4. CONTEXTO DO PROJETO SIAS ]',
+    `Conhece o projeto SIAS? ${getRadio('q13')}`,
+    `Usar casos reais nas aulas? ${getRadio('q14')}`,
+    `Cenários reais a usar: ${val('q15')}`,
+    `Dores técnicas do time: ${val('q16')}`,
+    '',
+    '[ 5. ENTREGÁVEIS E CERTIFICAÇÃO ]',
+    `Materiais entregues: ${getCheckboxes('q17')}`,
+    `Critério de certificação: ${val('q18')}`,
+    `Observações finais: ${val('q19')}`,
+    '',
+    '============================',
+    'powered by solution center',
+    '============================'
+  ];
+
+  navigator.clipboard.writeText(linhas.join('\n')).then(() => {
+    const t = document.getElementById('toast');
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 3500);
+  });
+}
+</script>
+</body>
+</html>

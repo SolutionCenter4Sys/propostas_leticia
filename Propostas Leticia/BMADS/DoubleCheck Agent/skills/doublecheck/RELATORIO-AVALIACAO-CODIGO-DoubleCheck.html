@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaliação do Código — DoubleCheck</title>
+  <style>
+    :root, [data-theme="claro"] {
+      --bg: #f5f5f7;
+      --paper: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #0d6efd;
+      --border: #d2d2d7;
+      --strong-bg: #e8f4fd;
+      --card: #fff;
+      --logo-filter: none;
+    }
+    [data-theme="escuro"] {
+      --bg: #1d1d1f;
+      --paper: #2d2d2f;
+      --text: #f5f5f7;
+      --muted: #a1a1a6;
+      --accent: #5eb3f6;
+      --border: #424245;
+      --strong-bg: #1e3a5f;
+      --card: #363638;
+      --logo-filter: brightness(0) invert(1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      margin: 0;
+      padding: 0;
+      transition: background .2s, color .2s;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      height: 40px;
+      width: auto;
+      filter: var(--logo-filter);
+    }
+    .logo-placeholder {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .theme-toggle {
+      background: var(--paper);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .theme-toggle:hover { opacity: .9; }
+    h1 { font-size: 1.5rem; margin: 0 0 0.25rem 0; color: var(--text); }
+    .meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 2rem; }
+    h2 {
+      font-size: 1.1rem;
+      margin: 2rem 0 0.75rem 0;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid var(--border);
+      color: var(--text);
+    }
+    h2:first-of-type { margin-top: 0; }
+    .section-summary {
+      background: var(--strong-bg);
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+    ul { padding-left: 1.25rem; margin: 0 0 1rem 0; }
+    li { margin-bottom: 0.5rem; }
+    .where { font-style: italic; color: var(--muted); }
+    hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+    .footer-note { font-size: 0.85rem; color: var(--muted); margin-top: 2rem; }
+    @media print {
+      body { background: #fff; }
+      .theme-toggle { display: none; }
+      .container { box-shadow: none; }
+    }
+  </style>
+</head>
+<body data-theme="claro">
+  <div class="container">
+    <header>
+      <!-- Substituir pelo logotipo Foursys: use img com src="assets/logo-foursys-tema-claro.png" (tema claro) ou logo-foursys-tema-escuro.png (tema escuro) -->
+      <img class="logo" src="assets/logo-foursys-tema-claro.png" alt="Foursys" id="logo-img" onerror="this.style.display='none'; document.getElementById('logo-placeholder').style.display='block';">
+      <span class="logo-placeholder" id="logo-placeholder" style="display:none;">foursys</span>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema">Tema escuro</button>
+    </header>
+
+    <h1>Avaliação do Código — DoubleCheck</h1>
+    <p class="meta"><strong>Objeto:</strong> Agente DoubleCheck (agente, skill, script de extração PDF, reference) · <strong>Data:</strong> 13/03/2026</p>
+
+    <h2>1. Resumo executivo</h2>
+    <div class="section-summary">
+      <p>O DoubleCheck é composto por quatro artefactos: o <strong>agente</strong> (<code>~/.cursor/agents/doublecheck.md</code>), a <strong>skill</strong> (<code>~/.cursor/skills/doublecheck/SKILL.md</code>), o <strong>script</strong> de extração de PDF (<code>scripts/extract_pdf_text.py</code>) e o <strong>reference</strong> (<code>reference.md</code>). A avaliação conclui que o código está bem estruturado e alinhado ao objetivo (análise de propostas e geração de relatório), mas há <strong>inconsistências entre agente e skill</strong> (template e fluxo desatualizados na skill) e <strong>pequenas melhorias</strong> possíveis no script e na documentação. Recomenda-se alinhar a skill ao agente e documentar o caminho do script no agente de forma portátil.</p>
+    </div>
+
+    <hr>
+
+    <h2>2. Objeções (perspetiva de quem usa o código)</h2>
+    <ul>
+      <li><strong>Objeção 1:</strong> "O caminho do script está hardcoded para um utilizador (<code>C:\Users\MarceloLopes\...</code>); noutro PC ou utilizador o agente falha." <span class="where">Onde:</span> <code>doublecheck.md</code>, linha do comando do script.</li>
+      <li><strong>Objeção 2:</strong> "Skill e agente dizem coisas diferentes (ex.: secção 2 'Possíveis objeções' vs 'Objeções do cliente'; falta secção 7 e pergunta de tema na skill)." <span class="where">Onde:</span> comparação entre <code>SKILL.md</code> e <code>doublecheck.md</code>.</li>
+      <li><strong>Objeção 3:</strong> "Não está claro onde colocar os logos tema_claro/tema_escuro para o HTML gerado." <span class="where">Onde:</span> instruções do agente sobre "ficheiro adequado ao tema ativo" sem path de exemplo no projeto.</li>
+    </ul>
+
+    <hr>
+
+    <h2>3. Pontos ambíguos ou dúbios</h2>
+    <ul>
+      <li><strong>Ponto 1:</strong> Na skill, o comando do script não menciona o segundo argumento (ficheiro de saída), embora o script o suporte. <strong>Sugestão:</strong> Atualizar a skill para <code>extract_pdf_text.py "&lt;pdf&gt;" "&lt;saida&gt;.txt"</code> quando for necessário evitar problemas de encoding no Windows.</li>
+      <li><strong>Ponto 2:</strong> O agente diz "guardar o HTML no mesmo diretório da proposta ou no diretório atual do workspace" sem definir prioridade. <strong>Sugestão:</strong> Especificar: "no mesmo diretório do PDF da proposta, ou no diretório atual do workspace se não houver PDF."</li>
+      <li><strong>Ponto 3:</strong> "Se existir apenas um logo no projeto" — não está definido onde o agente deve procurar. <strong>Sugestão:</strong> Indicar pasta padrão (ex.: <code>assets/</code>) e nomes (<code>logo-foursys-tema-claro.png</code>, <code>logo-foursys-tema-escuro.png</code>).</li>
+    </ul>
+
+    <hr>
+
+    <h2>4. Pontos fracos do código</h2>
+    <ul>
+      <li><strong>Fraco 1:</strong> <strong>Skill desatualizada em relação ao agente</strong> — não menciona regra de não duplicação, secção 7, pergunta tema nem geração de HTML. <em>Impacto:</em> Comportamento inconsistente (skill vs agente).</li>
+      <li><strong>Fraco 2:</strong> <strong>Caminho absoluto do script no agente</strong> — não portável para outros utilizadores ou SO. <em>Impacto:</em> Falha noutros ambientes.</li>
+      <li><strong>Fraco 3:</strong> <strong>Script sem tratamento de ficheiro inexistente</strong> — não distingue "ficheiro não encontrado" de "PDF corrompido". <em>Impacto:</em> Mensagens de erro menos úteis.</li>
+      <li><strong>Fraco 4:</strong> <strong>Docstring do script desatualizada</strong> — primeiro parágrafo não menciona o segundo argumento. <em>Impacto:</em> Leitura confusa.</li>
+    </ul>
+
+    <hr>
+
+    <h2>5. Avaliação (esforço / qualidade)</h2>
+    <ul>
+      <li><strong>Escopo avaliado:</strong> 4 ficheiros; ~250 linhas no total.</li>
+      <li><strong>Avaliação:</strong> O código está <strong>adequado</strong> ao objetivo e bem organizado.</li>
+      <li><strong>Margem:</strong> Melhorias para robustez e consistência (skill alinhada, path portátil, erros e docstrings).</li>
+      <li><strong>Notas:</strong> Avaliação foca estrutura e manutenção; não cobre testes em runtime.</li>
+    </ul>
+
+    <hr>
+
+    <h2>6. Pontos fortes do código</h2>
+    <ul>
+      <li><strong>Forte 1:</strong> Separação de responsabilidades (agente, skill, reference, script).</li>
+      <li><strong>Forte 2:</strong> Template do relatório bem definido (secções 1–7, não duplicação, sugestões de mudanças).</li>
+      <li><strong>Forte 3:</strong> Script resiliente no Windows (UTF-8, remoção de caracteres problemáticos).</li>
+      <li><strong>Forte 4:</strong> Reference.md reutilizável e neutro.</li>
+      <li><strong>Forte 5:</strong> Fluxo explícito no agente (passos 1–5).</li>
+      <li><strong>Forte 6:</strong> Pergunta sobre tema claro/escuro antes de gerar o HTML.</li>
+    </ul>
+
+    <hr>
+
+    <h2>7. Sugestões de mudanças</h2>
+    <ul>
+      <li><strong>Sugestão 1:</strong> Alinhar a skill ao agente (objeções, não duplicação, secção 7, tema, HTML).</li>
+      <li><strong>Sugestão 2:</strong> Tornar o path do script portátil (variável de ambiente ou execução a partir do diretório da skill).</li>
+      <li><strong>Sugestão 3:</strong> Melhorar tratamento de erros no script (FileNotFoundError, mensagens específicas).</li>
+      <li><strong>Sugestão 4:</strong> Atualizar docstring do script com os dois argumentos.</li>
+      <li><strong>Sugestão 5:</strong> Documentar no agente a localização recomendada dos logos (<code>assets/</code>, nomes sugeridos).</li>
+    </ul>
+
+    <p class="footer-note">Relatório gerado no âmbito da avaliação do código do agente DoubleCheck.</p>
+  </div>
+
+  <script>
+    (function() {
+      var toggle = document.getElementById('theme-toggle');
+      var html = document.documentElement;
+      var logoImg = document.getElementById('logo-img');
+      var logoPlaceholder = document.getElementById('logo-placeholder');
+      var logoClaro = 'assets/logo-foursys-tema-claro.png';
+      var logoEscuro = 'assets/logo-foursys-tema-escuro.png';
+
+      function setTheme(theme) {
+        html.setAttribute('data-theme', theme);
+        toggle.textContent = theme === 'claro' ? 'Tema escuro' : 'Tema claro';
+        if (logoImg && logoImg.src) {
+          logoImg.src = theme === 'claro' ? logoClaro : logoEscuro;
+          logoImg.style.display = '';
+          if (logoPlaceholder) logoPlaceholder.style.display = 'none';
+        }
+      }
+
+      toggle.addEventListener('click', function() {
+        var next = html.getAttribute('data-theme') === 'claro' ? 'escuro' : 'claro';
+        setTheme(next);
+      });
+
+      if (logoImg && logoImg.src) {
+        logoImg.onerror = function() {
+          logoImg.style.display = 'none';
+          if (logoPlaceholder) logoPlaceholder.style.display = 'block';
+        };
+      }
+    })();
+  </script>
+</body>
+</html>
