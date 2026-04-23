@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modelo de Atuação com as Squads — Foursys Studio de Qualidade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #222239;
+      --navy-2: #1a1b2e;
+      --navy-3: #14152a;
+      --orange: #ff5315;
+      --mint: #89bab1;
+      --vanilla: #ffe2a9;
+      --white: #f7f8fc;
+      --muted: rgba(247, 248, 252, 0.72);
+      --dim: rgba(247, 248, 252, 0.5);
+      --glow-o: rgba(255, 83, 21, 0.45);
+      --glow-m: rgba(137, 186, 177, 0.45);
+      --glow-v: rgba(255, 226, 169, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Nunito", system-ui, sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .slide {
+      width: min(1280px, 100%);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      padding: 1.6rem 2.1rem 1.3rem;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: var(--navy);
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.07) 1px, transparent 0);
+      background-size: 28px 28px;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 24px 80px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: -25%;
+      background:
+        radial-gradient(ellipse 55% 45% at 8% 92%, rgba(255, 83, 21, 0.22), transparent 58%),
+        radial-gradient(ellipse 50% 42% at 92% 8%, rgba(137, 186, 177, 0.18), transparent 55%);
+      pointer-events: none;
+    }
+
+    /* ═══════════ HEADER ═══════════ */
+    .top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+
+    .eyebrow {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.3rem;
+    }
+
+    .title-wrap { max-width: 64%; }
+
+    .title {
+      margin: 0 0 0.2rem;
+      font-size: clamp(1.55rem, 3.2vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .title span {
+      position: relative;
+      display: inline-block;
+    }
+
+    .title span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.06em;
+      height: 0.18em;
+      background: var(--orange);
+      border-radius: 2px;
+      z-index: -1;
+    }
+
+    .title-sub {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+
+    .logo img {
+      display: block;
+      height: 32px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .model-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .model-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    /* ═══════════ MAIN GRID: MATRIX + CARDS ═══════════ */
+    .main {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1rem;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* ─── MATRIX (Spotify-style chapter × squads) ─── */
+    .matrix {
+      background: rgba(20, 21, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 0.9rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      min-height: 0;
+    }
+
+    .matrix-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .matrix-head h3 {
+      margin: 0;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .matrix-head .ref {
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* HUB row (CoE + TMO) */
+    .hub-row {
+      background: linear-gradient(90deg, rgba(255, 83, 21, 0.18), rgba(255, 83, 21, 0.08));
+      border: 1px solid rgba(255, 83, 21, 0.45);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 0.7rem;
+      box-shadow: 0 0 28px rgba(255, 83, 21, 0.18);
+    }
+
+    .hub-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(255, 83, 21, 0.28);
+      display: grid;
+      place-items: center;
+      color: var(--orange);
+    }
+
+    .hub-meta .label {
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffb399;
+      margin-bottom: 0.05rem;
+    }
+
+    .hub-meta .name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .hub-outputs {
+      display: flex;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .out-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(255, 83, 21, 0.13);
+      color: #ffb399;
+      border: 1px solid rgba(255, 83, 21, 0.45);
+    }
+
+    /* Flow indicator between hub and leads */
+    .flow-band {
+      display: flex;
+      justify-content: space-around;
+      padding: 0.1rem 0;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.54rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .flow-arrow.down { color: #ff8a5c; }
+    .flow-arrow.up { color: #a8d6cd; }
+
+    .arrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    .flow-arrow.down .arrow-dot { background: var(--orange); box-shadow: 0 0 10px var(--orange); }
+    .flow-arrow.up .arrow-dot { background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+
+    /* CHAPTER bands (QA Lead × squads) */
+    .chapter {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 0.55rem;
+      align-items: stretch;
+    }
+
+    .chapter-label {
+      background: linear-gradient(135deg, rgba(255, 226, 169, 0.22), rgba(255, 226, 169, 0.05));
+      border: 1px solid rgba(255, 226, 169, 0.48);
+      border-radius: 10px;
+      padding: 0.5rem 0.55rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.12rem;
+      position: relative;
+    }
+
+    .chapter-label .tag {
+      font-size: 0.52rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f0d58e;
+    }
+
+    .chapter-label .name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+
+    .chapter-label .scope {
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--vanilla);
+    }
+
+    .chapter-label .person-ico {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.5rem;
+      color: var(--vanilla);
+      opacity: 0.7;
+    }
+
+    .squads-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+    }
+
+    .squad {
+      background: rgba(137, 186, 177, 0.1);
+      border: 1px solid rgba(137, 186, 177, 0.4);
+      border-radius: 10px;
+      padding: 0.5rem 0.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .squad::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--mint);
+    }
+
+    .squad-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .squad-name {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .squad-tag {
+      font-size: 0.5rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a8d6cd;
+    }
+
+    .squad-team {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .avatar {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.48rem;
+      font-weight: 900;
+    }
+
+    .avatar.qa {
+      background: var(--mint);
+      color: var(--navy);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .avatar.dev {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .team-label {
+      font-size: 0.54rem;
+      color: var(--dim);
+      font-weight: 700;
+      margin-left: 0.2rem;
+    }
+
+    /* ─── RIGHT PANEL: ROLE CARDS ─── */
+    .panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      min-height: 0;
+    }
+
+    .role-card {
+      border-radius: 11px;
+      padding: 1px;
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .role-card.r1 { background: linear-gradient(135deg, var(--glow-o), rgba(255, 255, 255, 0.08)); }
+    .role-card.r2 { background: linear-gradient(135deg, var(--glow-v), rgba(255, 255, 255, 0.08)); }
+    .role-card.r3 { background: linear-gradient(135deg, var(--glow-m), rgba(255, 255, 255, 0.08)); }
+
+    .role-inner {
+      flex: 1;
+      background: rgba(18, 19, 35, 0.94);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .role-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .r1 .role-num { color: var(--orange); }
+    .r2 .role-num { color: var(--vanilla); }
+    .r3 .role-num { color: var(--mint); }
+
+    .role-body { min-width: 0; }
+
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .role-body h2 {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .role-tag {
+      font-size: 0.54rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .r1 .role-tag { color: #ffb399; }
+    .r2 .role-tag { color: #f0d58e; }
+    .r3 .role-tag { color: #a8d6cd; }
+
+    .role-body p {
+      margin: 0;
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .role-body p strong {
+      color: #fff;
+      font-weight: 800;
+    }
+
+    /* ═══════════ BENEFIT BANNER ═══════════ */
+    .benefit {
+      position: relative;
+      z-index: 1;
+      border-radius: 12px;
+      padding: 1px;
+      background: linear-gradient(90deg, var(--glow-o), rgba(255, 226, 169, 0.4), var(--glow-m));
+      box-shadow: 0 10px 34px rgba(255, 83, 21, 0.15);
+    }
+
+    .benefit-inner {
+      background: rgba(18, 19, 35, 0.95);
+      border-radius: 11px;
+      padding: 0.7rem 1rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .benefit-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--vanilla);
+      line-height: 1;
+    }
+
+    .benefit-body h3 {
+      margin: 0 0 0.15rem;
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--vanilla);
+    }
+
+    .benefit-body p {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--white);
+    }
+
+    .benefit-body p em {
+      font-style: normal;
+      color: var(--orange);
+      font-weight: 900;
+    }
+
+    .metrics {
+      display: flex;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .metric {
+      text-align: right;
+      padding: 0 0 0 0.55rem;
+      border-left: 2px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .metric .n {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--orange);
+    }
+
+    .metric .lbl {
+      display: block;
+      font-size: 0.52rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.2rem;
+      line-height: 1.2;
+      max-width: 110px;
+    }
+
+    .metric.b .n { color: var(--mint); }
+
+    /* ═══════════ WATERMARK ═══════════ */
+    .wm {
+      position: absolute;
+      right: 2rem;
+      bottom: 0.55rem;
+      font-size: 0.58rem;
+      font-style: italic;
+      font-weight: 600;
+      color: #bbbbbb;
+      letter-spacing: 0.02em;
+      z-index: 2;
+    }
+
+    @media (max-width: 1000px) {
+      .main { grid-template-columns: 1fr; }
+      .slide { aspect-ratio: auto; min-height: auto; }
+      .benefit-inner { grid-template-columns: 1fr; text-align: center; }
+      .metrics { justify-content: center; }
+      .title-wrap { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="slide" role="img" aria-label="Modelo Hub-and-Spoke do Studio de Qualidade Foursys">
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header class="top">
+      <div class="title-wrap">
+        <p class="eyebrow">Studio de Qualidade · Portfolio atual</p>
+        <h1 class="title">Modelo Hub-and-Spoke em <span>atuação</span> nas squads</h1>
+        <p class="title-sub">Portfolio ativo do Studio de Qualidade · 1 QA Lead consultivo cobrindo 2 squads em paralelo</p>
+      </div>
+      <div class="brand">
+        <div class="logo">
+          <img src="logo_foursys_escuro.png" alt="foursys" />
+        </div>
+        <span class="model-pill">CoE · QA Lead · Squads</span>
+      </div>
+    </header>
+
+    <!-- ═══════════ MAIN GRID ═══════════ -->
+    <section class="main">
+
+      <!-- ─── MATRIX (chapter × squads) ─── -->
+      <div class="matrix">
+        <div class="matrix-head">
+          <h3>Matriz de atuação · Chapter × Squads</h3>
+          <span class="ref">Spotify Model · Hub-and-Spoke</span>
+        </div>
+
+        <!-- HUB row -->
+        <div class="hub-row">
+          <div class="hub-ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18" />
+              <path d="M5 21V8l7-5 7 5v13" />
+              <path d="M10 21v-6h4v6" />
+              <path d="M9 11h.01M15 11h.01M9 7h.01M15 7h.01" />
+            </svg>
+          </div>
+          <div class="hub-meta">
+            <div class="label">O Centro · Hub</div>
+            <div class="name">CoE + TMO</div>
+          </div>
+          <div class="hub-outputs">
+            <span class="out-chip">Padrões</span>
+            <span class="out-chip">Aceleradores</span>
+            <span class="out-chip">Métricas</span>
+          </div>
+        </div>
+
+        <!-- Flow band -->
+        <div class="flow-band">
+          <div class="flow-arrow down">
+            <span class="arrow-dot"></span>
+            <span>↓ Padrões · Ferramentas · Treinamento</span>
+          </div>
+          <div class="flow-arrow up">
+            <span class="arrow-dot"></span>
+            <span>↑ Indicadores · Saúde do projeto</span>
+          </div>
+        </div>
+
+        <!-- CHAPTER (único) -->
+        <div class="chapter">
+          <div class="chapter-label">
+            <span class="person-ico">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 20c0-4 3.5-6 7-6s7 2 7 6" />
+              </svg>
+            </span>
+            <span class="tag">Chapter · Ponte</span>
+            <span class="name">QA Lead</span>
+            <span class="scope">cobre 2 squads</span>
+          </div>
+          <div class="squads-row" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="squad">
+              <div class="squad-head">
+                <span class="squad-name">Demo Fourmakers · GitHub</span>
+                <span class="squad-tag">Spoke · Interno</span>
+              </div>
+              <div class="squad-team">
+                <span class="avatar qa">Q</span>
+                <span class="avatar dev">D</span>
+                <span class="avatar dev">D</span>
+                <span class="team-label">Solution + Github Desktop</span>
+              </div>
+            </div>
+            <div class="squad">
+              <div class="squad-head">
+                <span class="squad-name">Banco Volks · CDC Evolution</span>
+                <span class="squad-tag">Spoke · P20260431</span>
+              </div>
+              <div class="squad-team">
+                <span class="avatar qa">Q</span>
+                <span class="avatar qa">Q</span>
+                <span class="avatar dev">D</span>
+                <span class="avatar dev">D</span>
+                <span class="team-label">Squad Gerenciada · Set/2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── ROLE CARDS PANEL ─── -->
+      <div class="panel">
+
+        <article class="role-card r1">
+          <div class="role-inner">
+            <span class="role-num">01</span>
+            <div class="role-body">
+              <div class="role-head">
+                <h2>O Centro</h2>
+                <span class="role-tag">CoE + TMO · Hub</span>
+              </div>
+              <p>Núcleo estratégico. Define <strong>padrões</strong>, fornece <strong>aceleradores</strong> de inovação e gerencia as <strong>métricas</strong> de qualidade.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="role-card r2">
+          <div class="role-inner">
+            <span class="role-num">02</span>
+            <div class="role-body">
+              <div class="role-head">
+                <h2>A Ponte</h2>
+                <span class="role-tag">QA Lead · Chapter</span>
+              </div>
+              <p>Representante do CoE nas operações. Atua de forma consultiva em <strong>2 a 3 squads</strong> simultaneamente — orienta, garante ferramentas, reporta status ao TMO.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="role-card r3">
+          <div class="role-inner">
+            <span class="role-num">03</span>
+            <div class="role-body">
+              <div class="role-head">
+                <h2>A Execução</h2>
+                <span class="role-tag">QAs · Spokes embedded</span>
+              </div>
+              <p><strong>1 ou 2 QAs por squad</strong>, inseridos diretamente no time do cliente, focados na execução diária dos testes na esteira.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ═══════════ BENEFIT BANNER com ROI ═══════════ -->
+    <aside class="benefit" aria-label="Benefício do modelo Hub-and-Spoke">
+      <div class="benefit-inner">
+        <span class="benefit-num">04</span>
+        <div class="benefit-body">
+          <h3>O Grande Benefício · Platform, not Permissions</h3>
+          <p>Evita o QA isolado no cliente. Cria uma <em>rede de suporte</em> que garante evangelização contínua, equalização de conhecimento e alta performance escalável.</p>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <span class="n">−62%</span>
+            <span class="lbl">Defect escape rate em empresas com TCoE</span>
+          </div>
+          <div class="metric b">
+            <span class="n">−38%</span>
+            <span class="lbl">Custo de testes vs. modelo descentralizado</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <p class="wm">powered by solution center</p>
+  </div>
+</body>
+</html>

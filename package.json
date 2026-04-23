@@ -1,0 +1,37 @@
+{
+  "name": "propostas_leticia",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "templates:foursys": "node build-foursys-templates.js",
+    "deck:notebooklm": "node build-notebooklm-methodology-deck.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SolutionCenter4Sys/propostas_leticia.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/SolutionCenter4Sys/propostas_leticia/issues"
+  },
+  "homepage": "https://github.com/SolutionCenter4Sys/propostas_leticia#readme",
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/outfit": "^5.2.8",
+    "@phosphor-icons/core": "^2.1.1",
+    "jimp": "^1.6.1",
+    "lucide-static": "^1.8.0",
+    "pdf-lib": "^1.17.1",
+    "pptxgenjs": "^4.0.1",
+    "sharp": "^0.34.5",
+    "simple-icons": "^16.16.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.41.0"
+  }
+}

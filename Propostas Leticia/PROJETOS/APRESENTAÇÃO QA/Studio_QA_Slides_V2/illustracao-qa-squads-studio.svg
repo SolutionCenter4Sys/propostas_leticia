@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="title desc">
+  <title id="title">Studio QA: CoE e CSC integrados ?s squads</title>
+  <desc id="desc">Diagrama: Centro de Excel?ncia e CSC conectam-se ao TMO e distribuem qualidade em squads de delivery.</desc>
+  <defs>
+    <linearGradient id="gCoE" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5315" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FF5315" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="gCSC" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#89BAB1" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#89BAB1" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="gHub" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2a2b45"/>
+      <stop offset="100%" stop-color="#14152A"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="360" y="12" width="240" height="56" rx="14" fill="url(#gHub)" stroke="#FF5315" stroke-opacity="0.45" stroke-width="1.25"/>
+  <text x="480" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Nunito,Segoe UI,sans-serif" font-size="15" font-weight="800">Studio QA</text>
+  <text x="480" y="56" text-anchor="middle" fill="#89BAB1" font-family="Nunito,Segoe UI,sans-serif" font-size="11" font-weight="600">duas torres ? um fluxo de qualidade</text>
+
+  <rect x="408" y="88" width="144" height="40" rx="20" fill="#222239" stroke="#FFE2A9" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="480" y="113" text-anchor="middle" fill="#FFE2A9" font-family="Nunito,Segoe UI,sans-serif" font-size="12" font-weight="800">TMO / QA Lead</text>
+
+  <path d="M 480 68 L 480 88" stroke="#FF5315" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M 480 128 L 480 140" stroke="#FFE2A9" stroke-width="1.5" stroke-opacity="0.6"/>
+  <path d="M 480 140 L 156 172" stroke="#FF5315" stroke-width="1.5" stroke-opacity="0.55" fill="none"/>
+  <path d="M 480 140 L 804 172" stroke="#89BAB1" stroke-width="1.5" stroke-opacity="0.55" fill="none"/>
+
+  <rect x="72" y="148" width="168" height="96" rx="12" fill="rgba(255,83,21,0.12)" stroke="url(#gCoE)" stroke-width="1.5"/>
+  <text x="156" y="176" text-anchor="middle" fill="#FF5315" font-family="Nunito,Segoe UI,sans-serif" font-size="13" font-weight="800">CoE</text>
+  <text x="156" y="194" text-anchor="middle" fill="#CCCCDD" font-family="Nunito,Segoe UI,sans-serif" font-size="9.5" font-weight="600">Padr?es ? NFR ? IA ? Gov.</text>
+
+  <rect x="720" y="148" width="168" height="96" rx="12" fill="rgba(137,186,177,0.12)" stroke="url(#gCSC)" stroke-width="1.5"/>
+  <text x="804" y="176" text-anchor="middle" fill="#89BAB1" font-family="Nunito,Segoe UI,sans-serif" font-size="13" font-weight="800">CSC</text>
+  <text x="804" y="194" text-anchor="middle" fill="#CCCCDD" font-family="Nunito,Segoe UI,sans-serif" font-size="9.5" font-weight="600">Testes ? GMUD ? Squad ? Evid.</text>
+
+  <g id="squads">
+    <g transform="translate(88,218)">
+      <rect width="176" height="52" rx="10" fill="#1a1b2e" stroke="#89BAB1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="28" cy="26" r="14" fill="rgba(137,186,177,0.2)"/>
+      <path d="M 22 26 L 26 30 L 34 22" stroke="#89BAB1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="52" y="22" fill="#FFFFFF" font-family="Nunito,Segoe UI,sans-serif" font-size="12" font-weight="800">Squad 1</text>
+      <text x="52" y="38" fill="#FF5315" font-family="Nunito,Segoe UI,sans-serif" font-size="10" font-weight="700">QA embutido</text>
+    </g>
+    <g transform="translate(280,218)">
+      <rect width="176" height="52" rx="10" fill="#1a1b2e" stroke="#89BAB1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="28" cy="26" r="14" fill="rgba(137,186,177,0.2)"/>
+      <path d="M 22 26 L 26 30 L 34 22" stroke="#89BAB1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="52" y="22" fill="#FFFFFF" font-family="Nunito,Segoe UI,sans-serif" font-size="12" font-weight="800">Squad 2</text>
+      <text x="52" y="38" fill="#FF5315" font-family="Nunito,Segoe UI,sans-serif" font-size="10" font-weight="700">QA embutido</text>
+    </g>
+    <g transform="translate(472,218)">
+      <rect width="176" height="52" rx="10" fill="#1a1b2e" stroke="#89BAB1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="28" cy="26" r="14" fill="rgba(137,186,177,0.2)"/>
+      <path d="M 22 26 L 26 30 L 34 22" stroke="#89BAB1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="52" y="22" fill="#FFFFFF" font-family="Nunito,Segoe UI,sans-serif" font-size="12" font-weight="800">Squad 3</text>
+      <text x="52" y="38" fill="#FF5315" font-family="Nunito,Segoe UI,sans-serif" font-size="10" font-weight="700">QA embutido</text>
+    </g>
+    <g transform="translate(664,218)">
+      <rect width="176" height="52" rx="10" fill="#1a1b2e" stroke="#89BAB1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="28" cy="26" r="14" fill="rgba(137,186,177,0.2)"/>
+      <path d="M 22 26 L 26 30 L 34 22" stroke="#89BAB1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="52" y="22" fill="#FFFFFF" font-family="Nunito,Segoe UI,sans-serif" font-size="12" font-weight="800">Squad 4</text>
+      <text x="52" y="38" fill="#FF5315" font-family="Nunito,Segoe UI,sans-serif" font-size="10" font-weight="700">QA embutido</text>
+    </g>
+  </g>
+
+  <path d="M 156 244 L 176 244" stroke="#FF5315" stroke-width="1" stroke-opacity="0.25" fill="none"/>
+  <path d="M 804 244 L 784 244" stroke="#89BAB1" stroke-width="1" stroke-opacity="0.25" fill="none"/>
+  <path d="M 156 220 Q 480 200 804 220" stroke="rgba(255,255,255,0.08)" stroke-width="1" fill="none"/>
+
+  <text x="480" y="272" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-family="Nunito,Segoe UI,sans-serif" font-size="9" font-style="italic">Execu??o de qualidade distribu?da no delivery ? alinhamento cont?nuo ao CoE</text>
+</svg>

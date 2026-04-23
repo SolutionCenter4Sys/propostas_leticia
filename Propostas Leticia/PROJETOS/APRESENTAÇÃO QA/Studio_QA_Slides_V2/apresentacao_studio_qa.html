@@ -130,7 +130,8 @@ ul.d.van  li::before{background:var(--vanilla)}
 #s02 .autos{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 
 /* S03 Studio */
-#s03{grid-template-rows:auto 1fr;padding:36px 56px 28px;gap:22px}
+#s03{grid-template-rows:auto auto 1fr;padding:28px 44px 22px;gap:10px}
+#s03 .diagram{width:100%;max-height:clamp(140px,18vh,200px);object-fit:contain;object-position:center center;z-index:2;filter:drop-shadow(0 6px 28px rgba(0,0,0,.25))}
 #s03 .body{display:grid;grid-template-columns:1fr 46px 1fr;gap:0;align-items:stretch}
 
 /* S04 Modelos */
@@ -362,7 +363,12 @@ ul.d.van  li::before{background:var(--vanilla)}
   <div class="rel" style="display:flex;flex-direction:column;gap:3px">
     <p class="hsub">Nossa Solução</p>
     <h2 class="ht">O Studio QA: duas torres integradas</h2>
+    <p style="font-size:13.5px;color:var(--tm);max-width:52rem;line-height:1.45;margin-top:4px">
+      QA nas squads: padrões e governança do <strong style="color:var(--orange)">CoE</strong> convergem com a execução do <strong style="color:var(--mint)">CSC</strong> no delivery — com <strong style="color:var(--vanilla)">TMO / QA Lead</strong> fazendo o elo.
+    </p>
   </div>
+
+  <img class="diagram rel" src="./illustracao-qa-squads-studio.svg" width="960" height="280" alt="Diagrama: Studio QA, TMO, torres CoE e CSC e squads com QA embutido"/>
 
   <div class="body rel">
     <div class="card o" style="padding:24px 28px;display:flex;flex-direction:column;gap:14px;height:100%">

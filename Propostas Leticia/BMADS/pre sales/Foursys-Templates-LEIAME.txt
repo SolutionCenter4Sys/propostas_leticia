@@ -1,0 +1,35 @@
+FOURSYS TECH TEMPLATE PACK — Catálogo 2026
+==========================================
+
+Arquivo: Foursys-Templates-2026.EDITAVEL.pptx
+Slides: T01 a T12 (rótulo no canto inferior esquerdo de cada slide).
+
+Como usar
+---------
+1. Abra o PPTX no PowerPoint.
+2. Duplique o slide cujo layout combina com o conteúdo (Capa, 4 blocos, Analytics, etc.).
+3. Substitua os textos placeholder.
+4. Ilustrações — LINHA APROVADA (não misturar com outras pastas):
+   - assets/foursys-tech-pack/pilots/foursys-pack-pilot-01-onboarding.png
+   - assets/foursys-tech-pack/pilots/foursys-pack-pilot-02-arquitetura.png
+   - assets/foursys-tech-pack/pilots/foursys-pack-pilot-03-risco.png
+   - assets/foursys-tech-pack/pilots/foursys-pack-pilot-07-ia-3d.png
+   NÃO usar assets/illustrations/slide-*.png no catálogo (são de outro projeto — Glass 3D KYC).
+5. PNG com transparência REAL (canal alpha). Xadrez cinza “embutido” no arquivo some errado no PowerPoint.
+6. T02 (4 blocos): diagrama nativo (linha + nós); sem PNG central para não repetir artefatos.
+7. Se aparecer área tracejada: falta o PNG no caminho ou substitua manualmente no slide.
+
+Regenerar o catálogo a partir do código
+----------------------------------------
+Na raiz do repositório:
+  npm run templates:foursys
+ou:
+  node build-foursys-templates.js
+
+Arquivos relacionados
+-----------------------
+- build-foursys-templates.js — gera o PPTX
+- lib/foursys-pptx-helpers.js — fundos, logo, glass cards, placeholders
+- assets/backgrounds/bg-dark-atmosphere.png, bg-light-atmosphere.png — fundos
+
+Agente Marcelo Designer: comando [FT] no menu.

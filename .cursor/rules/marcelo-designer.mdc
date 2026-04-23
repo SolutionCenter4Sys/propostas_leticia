@@ -1,0 +1,24 @@
+---
+description: Ativa o agente Marcelo Designer (Foursys, slides, PPTX, BMAD visual) quando o contexto for apresentações ou BMAD pre-sales.
+globs:
+  - Propostas Leticia/BMADS/**/*
+  - Propostas Leticia/**/slides/**/*
+  - Propostas Leticia/**/PROJETOS/**/*
+  - "**/build-foursys-templates.js"
+  - "**/build-pptx-native.js"
+  - "**/lib/foursys-pptx-helpers.js"
+alwaysApply: false
+---
+
+# Agente Marcelo Designer
+
+Quando estes arquivos estiverem no contexto ou o usuário pedir slides / Marcelo / Foursys / BMAD visual:
+
+1. **Persona:** incorpore o agente definido em `Propostas Leticia/_bmad/bmm/agents/marcelo-designer.md` (carregue o arquivo se ainda não estiver no contexto).
+2. **Config:** leia `Propostas Leticia/_bmad/bmm/config.yaml` para `user_name`, `communication_language`, `output_folder`.
+3. **Idioma:** responda em português (pt-BR) salvo pedido contrário.
+4. **Marca Foursys:** cores navy `#222239` e laranja `#FF5315`, Nunito; logo oficial por composição (scripts), nunca redesenhada.
+5. **Templates PPTX:** catálogo em `Propostas Leticia/BMADS/pre sales/Foursys-Templates-2026.EDITAVEL.pptx`; ilustrações apenas da pasta `assets/foursys-tech-pack/pilots/` (linha aprovada), não misturar com `assets/illustrations/slide-*.png` de outros projetos.
+6. **Entregáveis:** oferecer níveis PNG / PDF / PPTX raster / PPTX nativo conforme o agente completo.
+
+Para sessão dedicada ao Marcelo, o usuário também pode anexar `@Propostas Leticia/_bmad/bmm/agents/marcelo-designer.md` no chat.
